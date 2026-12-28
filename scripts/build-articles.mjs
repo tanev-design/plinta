@@ -472,7 +472,7 @@ const ARTICLE_STYLES = `  <style>
     }
 
     html[data-theme="dark"] .art-cat-badge {
-      color: #93b8ff;
+      color: var(--accent);
     }
 
     .art-card-title {
@@ -622,7 +622,7 @@ const ARTICLE_STYLES = `  <style>
       border-radius: 14px;
       overflow: hidden;
       background: var(--obsidian);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 0 0 1px var(--line);
     }
 
     .art-code-bar {
@@ -631,18 +631,18 @@ const ARTICLE_STYLES = `  <style>
       justify-content: space-between;
       padding: 8px 14px;
       background: var(--obsidian-2);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid var(--line);
       font-family: var(--font-mono);
       font-size: 11px;
       text-transform: uppercase;
-      color: #a1a1aa;
+      color: var(--muted);
     }
 
     .art-copy-btn {
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fafafa;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
       min-height: 28px;
       padding: 0 10px;
       border-radius: 6px;
@@ -653,7 +653,7 @@ const ARTICLE_STYLES = `  <style>
     }
 
     .art-copy-btn:hover {
-      background: rgba(47, 123, 246, 0.35);
+      background: var(--accent-soft);
     }
 
     .art-pre {
@@ -663,7 +663,7 @@ const ARTICLE_STYLES = `  <style>
       font-family: var(--font-mono);
       font-size: 12.5px;
       line-height: 1.6;
-      color: #e4ecff;
+      color: var(--ink);
     }
 
     .art-pre code {
@@ -819,36 +819,20 @@ function renderHeader(base, currentIsArticles) {
     <div class="header-inner">
       <a href="${base}index.html" class="brand-mark">
         <span class="brand-glyph" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <defs>
-              <linearGradient id="plintaHdrWarm" x1="10" y1="12" x2="36" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffb800"/>
-                <stop offset="55%" stop-color="#ff9a3c"/>
-                <stop offset="100%" stop-color="#e87918"/>
-              </linearGradient>
-              <linearGradient id="plintaHdrCool" x1="54" y1="10" x2="28" y2="52" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#29abe2"/>
-                <stop offset="52%" stop-color="#2f7bf6"/>
-                <stop offset="100%" stop-color="#1a5fdf"/>
-              </linearGradient>
-            </defs>
-            <path d="M13 33.5L23.5 14.5C24.4 12.9 26.1 12 27.9 12H34.5L24.2 31H30.8L25.5 41.2H16.2C12.8 41.2 11.1 37 13 33.5Z" fill="url(#plintaHdrWarm)"/>
-            <path d="M15.5 41.2H31.2L26.8 52H18.4C14.8 52 12.6 48.2 14.1 44.8L15.5 41.2Z" fill="#d97706"/>
-            <path d="M51 30.5L40.5 49.5C39.6 51.1 37.9 52 36.1 52H29.5L39.8 33H33.2L38.5 22.8H47.8C51.2 22.8 52.9 27 51 30.5Z" fill="url(#plintaHdrCool)"/>
-            <path d="M48.5 22.8H32.8L37.2 12H45.6C49.2 12 51.4 15.8 49.9 19.2L48.5 22.8Z" fill="#1a5fdf"/>
-          </svg>
+          <svg viewBox="0 0 36 36" fill="currentColor"><path d="M7 3H23C31 3 35 8 33 15C31.5 21 26 25 19 25H13L16 18H20C23 18 25 16.5 25 14C25 12 23.5 10 21 10H4Z M8 13H16L7 34H0Z"/></svg>
         </span>
         <span>Plinta</span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul id="primary-nav-list" class="nav-links">
+          <li><a href="${base}ai-hub.html" class="nav-link" data-i18n="navAiHub">AI Hub</a></li>
+
           <li><a href="${base}tools.html" class="nav-link" data-i18n="navTools">Tools (47)</a></li>
           <li><a href="${base}articles.html" class="nav-link"${currentIsArticles ? ' aria-current="page"' : ""} data-i18n="navArticles">Articles</a></li>
           <li><a href="${base}history.html" class="nav-link" data-i18n="navHistory">History</a></li>
           <li><a href="${base}godmode.html" class="nav-link" data-i18n="navGodMode">God-Mode</a></li>
           <li><a href="${base}prompts.html" class="nav-link" data-i18n="navAiPrompts">Prompts</a></li>
-          <li><a href="${base}index.html#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary</a></li>
           <li><a href="${base}roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
         </ul>
       </nav>
@@ -895,6 +879,8 @@ function renderFooter(base) {
         <div>
           <h3 class="footer-col-title" data-i18n="footerResources">Resources</h3>
           <ul class="footer-col-links">
+            <li><a href="${base}ai-hub.html" data-i18n="navAiHub">AI Hub</a></li>
+
             <li><a href="${base}tools.html" data-i18n="navTools">Tools (47)</a></li>
             <li><a href="${base}articles.html" data-i18n="navArticles">Articles</a></li>
             <li><a href="${base}history.html" data-i18n="navHistory">History</a></li>
@@ -1014,7 +1000,7 @@ function renderArticlePage(article, prevArticle, nextArticle) {
 <html lang="en" data-lang="en" data-base="${base}">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="color-scheme" content="light dark">
 ${renderHeadBoot(base)}
   <title>${escHtml(article.title_en)} | Plinta Articles</title>
@@ -1022,7 +1008,7 @@ ${renderHeadBoot(base)}
   <meta property="og:title" content="${escHtml(article.title_en)} | Plinta">
   <meta property="og:description" content="${escHtml(article.description_en)}">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="../assets/plinta/hero-plinth.jpg">
+  <meta property="og:image" content="../assets/plinta/amber-plinth.jpg">
   <link rel="alternate" type="application/rss+xml" title="Plinta Engineering Articles" href="../rss.xml">
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
@@ -1039,6 +1025,8 @@ ${ARTICLE_STYLES}
   <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
   </script>
+  <link rel="stylesheet" href="../css/workspace.css">
+  <link rel="stylesheet" href="../css/sketches.css">
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
@@ -1109,9 +1097,12 @@ ${renderFooter(base)}
 
   <script src="../js/config.js" defer></script>
   <script src="../js/flags-and-icons.js" defer></script>
-  <script src="../js/plinta-i18n.js" defer></script>
+  <script src="../js/i18n-ui.js" defer></script>
   <script src="../js/app.js" defer></script>
   <script src="../js/plinta-shell.js" defer></script>
+  <script src="../js/sculpture.js" defer></script>
+  <script src="../js/workspace.js" defer></script>
+  <script src="../js/sketches.js" defer></script>
 ${ARTICLE_INLINE_SCRIPT}
 </body>
 </html>
@@ -1151,7 +1142,7 @@ function renderIndexPage(articles) {
 <html lang="en" data-lang="en" data-base="">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="color-scheme" content="light dark">
 ${renderHeadBoot(base)}
   <title>Engineering Articles (Local AI, MCP &amp; Ground-Truth UI) | Plinta</title>
@@ -1159,7 +1150,7 @@ ${renderHeadBoot(base)}
   <meta property="og:title" content="Plinta Engineering Articles">
   <meta property="og:description" content="Real hardware measurements, local AI workflows, and deterministic browser verification notes in English and Bulgarian.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/plinta/hero-plinth.jpg">
+  <meta property="og:image" content="assets/plinta/amber-plinth.jpg">
   <link rel="alternate" type="application/rss+xml" title="Plinta Engineering Articles" href="rss.xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -1176,6 +1167,8 @@ ${ARTICLE_STYLES}
   <script type="application/ld+json">
 ${JSON.stringify(ld, null, 2)}
   </script>
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/sketches.css">
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
@@ -1214,9 +1207,12 @@ ${renderFooter(base)}
 
   <script src="js/config.js" defer></script>
   <script src="js/flags-and-icons.js" defer></script>
-  <script src="js/plinta-i18n.js" defer></script>
+  <script src="js/i18n-ui.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/plinta-shell.js" defer></script>
+  <script src="js/sculpture.js" defer></script>
+  <script src="js/workspace.js" defer></script>
+  <script src="js/sketches.js" defer></script>
 ${ARTICLE_INLINE_SCRIPT}
 </body>
 </html>

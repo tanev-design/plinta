@@ -1,39 +1,33 @@
-/* ==========================================================================
-   PLINTA — ARCHITECTURAL SWISS LIGHT + OBSIDIAN DUAL-PRISM DARK SYSTEM
-   Zero-FOUC Tokens (WCAG 2.2 AA/AAA Verified)
-   ========================================================================== */
-
+/* Plinta · paper, graphite and vermilion */
 :root {
   color-scheme: light;
 
-  /* Light Mode: Calm Swiss Architectural Paper (Less Design = Better Design) */
-  --ground: #f8f9fb;
-  --canvas: #f2f4f8;
-  --surface: #ffffff;
-  --surface-alt: #eef2f7;
-  --surface-hover: #f3f6fa;
-  --ink: #0b0e14;
-  --muted: #526075;
-  --subtle: #6e7d92;
-  --line: rgba(11, 14, 20, 0.09);
-  --line-strong: rgba(11, 14, 20, 0.16);
-  --hair: rgba(11, 14, 20, 0.08);
+  --ground: #f7f5ee;
+  --canvas: #efede5;
+  --surface: #fffef9;
+  --surface-alt: #ece9e0;
+  --surface-hover: #e6e2d7;
+  --ink: #201e19;
+  --muted: #5f5a52;
+  --subtle: #69645a;
+  --line: #d7d3c8;
+  --line-strong: #a9a397;
+  --hair: var(--line);
 
-  /* Dual-Prism Signals: Primary Electric Cobalt + Restrained Warm Amber */
-  --ember: #1d5ef0;
-  --ember-hot: #29abe2;
-  --peach: #dce9ff;
-  --rust: #1545b5;
-  --accent: #1d5ef0;
-  --accent-hover: #1449c7;
-  --accent-soft: rgba(29, 94, 240, 0.09);
+  --ember: var(--accent);
+  --ember-hot: var(--accent-hover);
+  --peach: var(--accent-soft);
+  --rust: var(--accent);
+  --accent: #bb3106;
+  --accent-hover: #962605;
+  --accent-soft: #ffe3d4;
   --accent-ink: #ffffff;
-  --amber: #d97706;
-  --amber-ember: #ea580c;
+  --amber: #914500;
+  --amber-ember: #ab3900;
   --amber-soft: rgba(217, 119, 6, 0.10);
 
   /* Semantic Signals (WCAG AA on Light) */
-  --signal-ok: #0e7a4b;
+  --signal-ok: #09693f;
   --signal-ok-soft: #dff6eb;
   --signal-warn: #945c00;
   --signal-warn-soft: #fff2cc;
@@ -41,14 +35,14 @@
   --signal-bad-soft: #ffe3e3;
 
   /* Deep Obsidian Surfaces (Launch Gate, Interactive Workbench, Terminals) */
-  --obsidian: #08090b;
-  --obsidian-2: #0d0e11;
+  --obsidian: var(--canvas);
+  --obsidian-2: var(--surface-alt);
   --curtain: #08090b;
   --dark-bg: #08090b;
   --dark-surface: #111214;
   --dark-pane: #14161a;
   --dark-ink: #fafafa;
-  --dark-muted: #a1a1aa;
+  --dark-muted: var(--muted);
   --dark-line: rgba(255, 255, 255, 0.08);
 
   /* Floating Nav Adaptive Surfaces */
@@ -87,10 +81,10 @@
 
   /* Concentric Radii System (R_inner = R_outer - padding) */
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-xl: 24px;
-  --radius-2xl: 28px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
   --radius-pill: 999px;
 
   /* Emil Kowalski Tactile Motion Physics */
@@ -101,32 +95,29 @@
   --dur-med: 240ms;
 }
 
-/* ==========================================================================
-   DARK THEME: TRUE OBSIDIAN VOID + DUAL-PRISM ACCENTS (WCAG 2.2 AA Verified)
-   Luminance Ladder: #08090b -> #0d0e11 -> #111214 -> #14161a -> #1a1c21
-   ========================================================================== */
+
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --ground: #08090b;
-  --canvas: #0d0e11;
-  --surface: #111214;
-  --surface-alt: #14161a;
-  --surface-hover: #1a1c21;
-  --ink: #fafafa;
-  --muted: #a1a1aa;
-  --subtle: #828386;
-  --line: #2a2d34;
-  --line-strong: #43464f;
-  --hair: rgba(255, 255, 255, 0.08);
+  --ground: #161513;
+  --canvas: #1c1b19;
+  --surface: #22211e;
+  --surface-alt: #2e2c28;
+  --surface-hover: #383530;
+  --ink: #fffaf0;
+  --muted: #c5beb2;
+  --subtle: #b0a99e;
+  --line: #423e37;
+  --line-strong: #746d61;
+  --hair: var(--line);
 
-  --ember: #2f7bf6;
-  --ember-hot: #29abe2;
-  --accent: #5c8fff;
-  --accent-hover: #7aa8ff;
-  --accent-soft: rgba(47, 123, 246, 0.14);
+  --ember: var(--accent);
+  --ember-hot: var(--accent-hover);
+  --accent: #ff8853;
+  --accent-hover: #ffa57c;
+  --accent-soft: #49281d;
   --accent-ink: #050506;
-  --amber: #ffb800;
+  --amber: #ffc377;
   --amber-ember: #ff9a3c;
   --amber-soft: rgba(255, 184, 0, 0.13);
 
@@ -142,7 +133,7 @@ html[data-theme="dark"] {
   --dark-surface: #111214;
   --dark-pane: #14161a;
   --dark-ink: #fafafa;
-  --dark-muted: #a1a1aa;
+  --dark-muted: var(--muted);
   --dark-line: rgba(255, 255, 255, 0.08);
 
   --nav-hero-bg: rgba(8, 9, 11, 0.85);
@@ -204,7 +195,7 @@ html[lang="bg"] body,
 }
 
 ::selection {
-  background-color: rgba(29, 99, 255, 0.22);
+  background-color: var(--accent-soft);
   color: var(--ink);
 }
 
@@ -264,7 +255,7 @@ kbd,
   z-index: 9500;
   padding: 12px 18px;
   background: var(--obsidian);
-  color: #f3f7fd;
+  color: var(--ink);
   font-weight: 600;
   text-decoration: none;
   border-radius: var(--radius-md);

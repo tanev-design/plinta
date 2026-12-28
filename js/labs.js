@@ -666,8 +666,7 @@
 
       swatches.innerHTML = palette.map((s) => `
         <div class="oklch-swatch" style="background:${s.val};color:${s.fg};">
-          <span>${s.name}</span>
-          <span style="opacity:0.8;">${s.val}</span>
+          <span class="sample-label">${s.name}<br>${s.val}</span>
         </div>
       `).join("");
 

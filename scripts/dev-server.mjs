@@ -6,6 +6,7 @@
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { createGzip } from "node:zlib";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -50,11 +51,16 @@ const server = http.createServer((req, res) => {
   if (ext === ".woff2" || path.basename(file) === "fonts.css") cache = "public, max-age=31536000, immutable";
   else if (ext === ".jpg" || ext === ".png" || ext === ".webp" || ext === ".svg") cache = "public, max-age=86400";
 
+  const compress = /^(text\/|application\/(?:javascript|json|manifest\+json)|image\/svg)/.test(MIME[ext])
+    && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
   res.writeHead(found ? 200 : 404, {
+    vary: "Accept-Encoding",
+    ...(compress ? { "content-encoding": "gzip" } : {}),
     "content-type": MIME[ext] || "application/octet-stream",
     "cache-control": cache
   });
-  fs.createReadStream(file).pipe(res);
+  const source = fs.createReadStream(file);
+  (compress ? source.pipe(createGzip({ level: 4 })) : source).pipe(res);
 });
 
 server.listen(port, "127.0.0.1", () => {

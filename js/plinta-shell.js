@@ -10,6 +10,12 @@
 
   const STATIC_ITEMS = [
     { title: "Plinta Home & 9 Visual Labs", sub: "Atmospheric showcase, Launch Gate & 660-term encyclopedia", cat: "Page", url: BASE + "index.html" },
+    { title: "Open AI Hub (782 Verified Resources)", sub: "Free AI courses, zero-cost APIs, local LLMs, MCP servers, agents, coding tools, GPUs & books", cat: "AI Hub", url: BASE + "ai-hub.html" },
+    { title: "AI Hub: 67 Free AI Courses", sub: "Official university lectures, notebooks, and self-paced ML/LLM courses at $0", cat: "AI Hub", url: BASE + "ai-hub.html?cat=courses" },
+    { title: "AI Hub: 68 Free APIs & Tiers", sub: "Zero-cost inference APIs, playgrounds, and developer sandboxes", cat: "AI Hub", url: BASE + "ai-hub.html?cat=free" },
+    { title: "AI Hub: 76 Local LLMs & Runtimes", sub: "llama.cpp, Ollama, BgGPT 4, and private offline engines", cat: "AI Hub", url: BASE + "ai-hub.html?cat=local" },
+    { title: "AI Hub: 57 MCP Servers", sub: "Model Context Protocol servers including plinta-mcp", cat: "AI Hub", url: BASE + "ai-hub.html?cat=mcp" },
+    { title: "AI Hub: 73 Agents & Harnesses", sub: "Hermes Agent, OpenCode, LangGraph, and autonomous frameworks", cat: "AI Hub", url: BASE + "ai-hub.html?cat=agents" },
     { title: "Plinta Local Tools OS (47 Tools)", sub: "100% browser-local AI/LLM, Image, CSS, Dev, Crypto, Text, Audio & Invoice studios", cat: "OS", url: BASE + "tools.html" },
     { title: "Engineering Articles (EN + BG)", sub: "Local Qwen 4 35B-A3B on 12 GB GPU & Ground-Truth UI Verification via plinta-mcp", cat: "Articles", url: BASE + "articles.html" },
     { title: "Running Qwen 4 35B-A3B Locally on a 12 GB GPU", sub: "llama.cpp Vulkan lazy NVMe streaming: 378 -> 950 tok/s prefill & 12.7 -> 4.8 GB RAM", cat: "Article", url: BASE + "articles/01-qwen4-local-12gb-gpu.html" },
@@ -71,6 +77,8 @@
     ["med-media", "Video Frame Grabber & Voice Recorder", "Media", "Capture crisp PNG video frames & record audio"]
   ];
 
+  window.PlintaCatalog = { pages: STATIC_ITEMS, tools: TOOL_QUICK_LIST };
+
   function buildSearchIndex() {
     const list = STATIC_ITEMS.slice();
     TOOL_QUICK_LIST.forEach(([id, title, cat, sub]) => {
@@ -79,6 +87,16 @@
     if (Array.isArray(window.CRAFT_DESIGN_HISTORY)) {
       window.CRAFT_DESIGN_HISTORY.forEach((era) => {
         list.push({ title: `${era.name} (${era.era})`, sub: `${era.origin} — ${era.eli5}`, cat: "History", url: `${BASE}history.html#${era.id}` });
+      });
+    }
+    if (window.PLINTA_AI_HUB && Array.isArray(window.PLINTA_AI_HUB.items)) {
+      window.PLINTA_AI_HUB.items.forEach((it) => {
+        list.push({
+          title: it.title,
+          sub: [it.creator, it.sub, it.license || it.access, it.vramLabel, it.domain].filter(Boolean).join(", "),
+          cat: "AI Hub",
+          url: it.url
+        });
       });
     }
     const termPools = [
@@ -125,18 +143,28 @@
     let index = [];
     let matches = [];
     let activeIdx = 0;
+    let returnTarget;
 
     function open() {
+      returnTarget = document.activeElement;
       index = buildSearchIndex();
       backdrop.classList.add("is-open");
       input.value = "";
       activeIdx = 0;
       render("");
+      if (document.getElementById("terms-ledger") && !window.CRAFT_TERMS) {
+        window.CRAFT_LOAD_TERMS().then(() => {
+          if (!backdrop.classList.contains("is-open")) return;
+          index = buildSearchIndex();
+          render(input.value);
+        });
+      }
       requestAnimationFrame(() => input.focus());
     }
 
     function close() {
       backdrop.classList.remove("is-open");
+      returnTarget?.focus({ preventScroll: true });
     }
 
     function escapeH(s) {
@@ -152,7 +180,7 @@
           gs.value = item.query;
           gs.dispatchEvent(new Event("input", { bubbles: true }));
           const sec = document.getElementById("encyclopedia");
-          if (sec) sec.scrollIntoView({ behavior: "smooth" });
+          if (sec) sec.scrollIntoView();
           return;
         }
       }
@@ -204,6 +232,13 @@
       }
       if (!backdrop.classList.contains("is-open")) return;
       if (e.key === "Escape") { close(); return; }
+      if (e.key === "Tab") {
+        const last = listEl.lastElementChild?.matches("button") ? listEl.lastElementChild : input;
+        if (e.shiftKey && document.activeElement === input) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); input.focus(); }
+        return;
+      }
+      if (e.target.closest("[data-cmdk-idx]") && e.key === "Enter") return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
         activeIdx = (activeIdx + 1) % Math.max(1, matches.length);
@@ -215,6 +250,10 @@
       } else if (e.key === "Enter") {
         e.preventDefault();
         activate(matches[activeIdx]);
+      }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        input.focus();
+        listEl.querySelector(".is-active")?.scrollIntoView({ block: "nearest" });
       }
     });
 
@@ -244,10 +283,11 @@
     // Inject Mobile 5-slot Fixed Bottom Thumb Dock across every page
     if (!document.getElementById("plinta-mobile-dock")) {
       const p = window.location.pathname;
+      const isHub = p.endsWith("ai-hub.html");
       const isTools = p.endsWith("tools.html");
       const isArticles = p.endsWith("articles.html") || p.includes("/articles/");
       const isHistory = p.endsWith("history.html");
-      const isHome = !isTools && !isArticles && !isHistory && !p.endsWith("godmode.html") && !p.endsWith("prompts.html") && !p.endsWith("roadmap.html");
+      const isHome = !isHub && !isTools && !isArticles && !isHistory && !p.endsWith("godmode.html") && !p.endsWith("prompts.html") && !p.endsWith("roadmap.html");
 
       const dock = document.createElement("nav");
       dock.id = "plinta-mobile-dock";
@@ -258,23 +298,31 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
           <span>Home</span>
         </a>
-        <a href="${BASE}tools.html" class="dock-item${isTools ? " is-active" : ""}">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-          <span>Tools</span>
+        <a href="${BASE}ai-hub.html" class="dock-item${isHub ? " is-active" : ""}">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>AI Hub</span>
         </a>
         <button type="button" class="dock-item dock-fab" id="dock-cmdk-btn" aria-label="Search everything">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <span>Search</span>
         </button>
+        <a href="${BASE}tools.html" class="dock-item${isTools ? " is-active" : ""}">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Tools</span>
+        </a>
         <a href="${BASE}articles.html" class="dock-item${isArticles ? " is-active" : ""}">
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
           <span>Articles</span>
-        </a>
-        <a href="${BASE}history.html" class="dock-item${isHistory ? " is-active" : ""}">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16h12"/><path d="M8 12V6h8v6"/></svg>
-          <span>History</span>
         </a>`;
       document.body.appendChild(dock);
+      const localizeDock = () => {
+        const bg = document.documentElement.lang === "bg";
+        const labels = bg ? ["Начало","AI Хъб","Инструменти","Статии"] : ["Home","AI Hub","Tools","Articles"];
+        dock.querySelectorAll("a span").forEach((span,i) => span.textContent = labels[i]);
+        dock.querySelector("button").setAttribute("aria-label", bg ? "Търси" : "Search everything");
+      };
+      localizeDock();
+      document.addEventListener("craft:langchange", localizeDock);
       const fab = document.getElementById("dock-cmdk-btn");
       if (fab) fab.addEventListener("click", () => window.PLINTA_OPEN_CMDK && window.PLINTA_OPEN_CMDK());
     }
@@ -294,7 +342,7 @@
       return;
     }
     if (location.protocol === "https:") {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      navigator.serviceWorker.register(BASE + "sw.js").catch(() => {});
     }
     let deferredPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => {

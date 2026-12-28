@@ -117,20 +117,20 @@
 
   function drawBadge(ctx, x, y, text, accentColor) {
     ctx.save();
-    ctx.font = '600 11px "JetBrains Mono", ui-monospace, monospace';
+    ctx.font = '600 14px "JetBrains Mono", ui-monospace, monospace';
     const w = ctx.measureText(text).width + 16;
-    const h = 22;
+    const h = 26;
     const rx = clamp(x - w / 2, 10, 900 - w - 10);
     const ry = clamp(y - h / 2, 10, 540 - h - 10);
-    ctx.fillStyle = "rgba(6, 11, 20, 0.88)";
-    ctx.strokeStyle = accentColor || "rgba(56, 189, 248, 0.72)";
+    ctx.fillStyle = "rgba(41, 22, 14, 0.88)";
+    ctx.strokeStyle = accentColor || "rgba(255, 133, 67, 0.72)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     if (ctx.roundRect) ctx.roundRect(rx, ry, w, h, 6);
     else ctx.rect(rx, ry, w, h);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = "#f3f7fd";
+    ctx.fillStyle = "#fff7e7";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(text, rx + w / 2, ry + h / 2 + 0.5);
@@ -176,15 +176,16 @@
 
     function drawBlueprintBackdrop(hy) {
       const grad = ctx.createLinearGradient(0, 0, 0, LOGICAL_H);
-      grad.addColorStop(0, "#050b16");
-      grad.addColorStop(clamp(hy / LOGICAL_H, 0.12, 0.88), "#0b1a33");
-      grad.addColorStop(1, "#070f1d");
+      const paper = document.documentElement.dataset.theme !== "dark";
+      grad.addColorStop(0, paper ? "#fff7e6" : "#221814");
+      grad.addColorStop(clamp(hy / LOGICAL_H, 0.12, 0.88), paper ? "#ffe0bb" : "#522414");
+      grad.addColorStop(1, paper ? "#f8c393" : "#231612");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
       // Architectural border ruler ticks
       ctx.save();
-      ctx.strokeStyle = "rgba(196, 224, 255, 0.14)";
+      ctx.strokeStyle = "rgba(255, 206, 160, 0.14)";
       ctx.lineWidth = 1;
       for (let x = 30; x < LOGICAL_W; x += 30) {
         const len = x % 90 === 0 ? 8 : 4;
@@ -210,7 +211,7 @@
     function drawHorizonAndMarkers(hy, vps) {
       ctx.save();
       // Luminous horizon line
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.62)";
+      ctx.strokeStyle = "#dc4508";
       ctx.lineWidth = 1.4;
       ctx.setLineDash([7, 5]);
       ctx.beginPath();
@@ -220,14 +221,14 @@
       ctx.setLineDash([]);
 
       // Horizon label on right margin
-      drawBadge(ctx, LOGICAL_W - 68, hy - 16, `HL ${state.horizonPct}%`, "rgba(56, 189, 248, 0.8)");
+      drawBadge(ctx, LOGICAL_W - 68, hy - 16, `HL ${state.horizonPct}%`, "rgba(255, 133, 67, 0.8)");
 
       vps.forEach((vp) => {
         const clampedX = clamp(vp.x, 18, LOGICAL_W - 18);
         const offCanvas = vp.x < 12 || vp.x > LOGICAL_W - 12;
 
-        ctx.fillStyle = "#38bdf8";
-        ctx.strokeStyle = "#060b14";
+        ctx.fillStyle = "#ff8949";
+        ctx.strokeStyle = "#2b160d";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(clampedX, hy - 6);
@@ -241,7 +242,7 @@
         const label = offCanvas
           ? `${vp.label} (${vp.x < 0 ? "Off-Left" : "Off-Right"})`
           : vp.label;
-        drawBadge(ctx, clampedX, hy - 20, label, "#38bdf8");
+        drawBadge(ctx, clampedX, hy - 20, label, "#ff8949");
       });
       ctx.restore();
     }
@@ -357,7 +358,7 @@
 
       // 1. Exact 3D Perspective Ground Grid (y = 0)
       ctx.save();
-      ctx.strokeStyle = "rgba(130, 178, 255, 0.14)";
+      ctx.strokeStyle = document.documentElement.dataset.theme === "dark" ? "#ff96463d" : "#ad410c45";
       ctx.lineWidth = 1;
       const gMin = -5;
       const gMax = 5;
@@ -385,12 +386,12 @@
         P({ x: 2.45, y: 0, z: 1.95 }),
         P({ x: -1.75, y: 0, z: 1.95 })
       ];
-      drawPoly(ctx, shPts, "rgba(2, 6, 14, 0.56)", null);
+      drawPoly(ctx, shPts, "rgba(41, 17, 7, 0.56)", null);
 
       // 3. Optional Mathematical Construction Rays to exact Vanishing Points
       if (state.showRays) {
         ctx.save();
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+        ctx.strokeStyle = "rgba(255, 133, 67, 0.28)";
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         const keyCorners = [
@@ -419,12 +420,12 @@
         -2.0, 0.0, -1.6,
         2.0, 0.44, 1.6,
         {
-          top: "#dce8f8",
-          bottom: "#23344f",
-          front: "#adc4e2",
-          back: "#4a648a",
-          left: "#637fa8",
-          right: "#4f6a91",
+          top: "#ffc48a",
+          bottom: "#5a2618",
+          front: "#e97839",
+          back: "#984127",
+          left: "#b54314",
+          right: "#983817",
           stroke: "rgba(243, 247, 253, 0.42)"
         },
         1
@@ -434,12 +435,12 @@
         -1.35, 0.44, -1.1,
         1.35, 2.28, 1.1,
         {
-          top: "#e6f0fc",
-          bottom: "#1d2d45",
-          front: "#c8daf2",
-          back: "#4c678f",
-          left: "#6784ad",
-          right: "#526f99",
+          top: "#ffdbac",
+          bottom: "#7d3316",
+          front: "#ffa15c",
+          back: "#a3370b",
+          left: "#d6460b",
+          right: "#c3460a",
           stroke: "rgba(255, 255, 255, 0.56)"
         },
         2
@@ -449,13 +450,13 @@
         -1.48, 2.28, -1.22,
         1.48, 2.48, 1.22,
         {
-          top: "#f0f6ff",
-          bottom: "#2a4166",
-          front: "#e0ecfc",
-          back: "#6884ad",
-          left: "#88a3ca",
-          right: "#7592bd",
-          stroke: "rgba(56, 189, 248, 0.42)"
+          top: "#fff3d8",
+          bottom: "#a83404",
+          front: "#ffda9d",
+          back: "#d44909",
+          left: "#f56719",
+          right: "#e45511",
+          stroke: "rgba(255, 133, 67, 0.42)"
         },
         3
       );
@@ -507,7 +508,7 @@
             P({ x: 1.62, y: 0.44, z: 1.32 }),
             P({ x: -1.15, y: 0.44, z: 1.32 })
           ],
-          "rgba(10, 22, 46, 0.22)",
+          "rgba(61, 20, 7, 0.22)",
           null
         );
       }
@@ -539,12 +540,12 @@
         ctx.closePath();
         ctx.clip();
 
-        drawPoly(ctx, [F_tl, F_tr, F_br, F_bl], "#0c1729", null);
-        drawPoly(ctx, [F_bl, F_br, I_br, I_bl], "#324c75", "rgba(56, 189, 248, 0.22)", 0.8);
-        drawPoly(ctx, [F_tl, F_tr, I_tr, I_tl], "#162844", "rgba(56, 189, 248, 0.2)", 0.8);
-        drawPoly(ctx, [F_tl, I_tl, I_bl, F_bl], "#263f66", "rgba(56, 189, 248, 0.22)", 0.8);
-        drawPoly(ctx, [F_tr, I_tr, I_br, F_br], "#1b3052", "rgba(56, 189, 248, 0.22)", 0.8);
-        drawPoly(ctx, [I_tl, I_tr, I_br, I_bl], "#08101e", "rgba(56, 189, 248, 0.32)", 0.9);
+        drawPoly(ctx, [F_tl, F_tr, F_br, F_bl], "#401704", null);
+        drawPoly(ctx, [F_bl, F_br, I_br, I_bl], "#c7612e", "rgba(255, 133, 67, 0.22)", 0.8);
+        drawPoly(ctx, [F_tl, F_tr, I_tr, I_tl], "#773110", "rgba(255, 133, 67, 0.2)", 0.8);
+        drawPoly(ctx, [F_tl, I_tl, I_bl, F_bl], "#97401a", "rgba(255, 133, 67, 0.22)", 0.8);
+        drawPoly(ctx, [F_tr, I_tr, I_br, F_br], "#743115", "rgba(255, 133, 67, 0.22)", 0.8);
+        drawPoly(ctx, [I_tl, I_tr, I_br, I_bl], "#2d140a", "rgba(255, 133, 67, 0.32)", 0.9);
         ctx.restore();
 
         drawPoly(ctx, [F_tl, F_tr, F_br, F_bl], null, "rgba(255, 255, 255, 0.65)", 1.3);
@@ -556,7 +557,7 @@
           P({ x: 1.06, y: 2.08, z: -1.1 }),
           P({ x: -1.06, y: 2.08, z: -1.1 })
         ];
-        drawPoly(ctx, winFront, "#1b355e", "rgba(255, 255, 255, 0.52)", 1.1);
+        drawPoly(ctx, winFront, "#702507", "rgba(255, 255, 255, 0.52)", 1.1);
       }
 
       // Coplanar Ribbon Window on Left Face (x = -1.35)
@@ -567,7 +568,7 @@
           P({ x: -1.35, y: 1.92, z: 0.78 }),
           P({ x: -1.35, y: 1.92, z: -0.78 })
         ];
-        drawPoly(ctx, winLeft, "#14294a", "rgba(243, 247, 253, 0.48)", 1.15);
+        drawPoly(ctx, winLeft, "#4f1d0c", "rgba(243, 247, 253, 0.48)", 1.15);
       }
 
       renderVolume(roofFaces);
@@ -577,7 +578,7 @@
         const spineBot = P({ x: -1.35, y: 0.44, z: -1.1 });
         const spineTop = P({ x: -1.35, y: 2.28, z: -1.1 });
         ctx.save();
-        ctx.strokeStyle = "#38bdf8";
+        ctx.strokeStyle = "#ff8949";
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(spineBot.x, spineBot.y);
@@ -630,6 +631,8 @@
       ctx.restore();
       updateLesson();
     }
+
+    new MutationObserver(render).observe(document.documentElement, { attributes:true, attributeFilter:["data-theme"] });
 
     function syncControls() {
       if (horizonSlider) horizonSlider.value = String(state.horizonPct);
@@ -892,9 +895,9 @@
         SPHERE_CY + 40,
         620
       );
-      bgGrad.addColorStop(0, soft > 0.6 ? "#222e42" : "#182336");
-      bgGrad.addColorStop(0.55, "#0d1524");
-      bgGrad.addColorStop(1, "#050912");
+      bgGrad.addColorStop(0, soft > 0.6 ? "#643a24" : "#532a16");
+      bgGrad.addColorStop(0.55, "#311a0f");
+      bgGrad.addColorStop(1, "#1b130f");
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
 
@@ -914,17 +917,17 @@
       const leftLit = clamp(0.5 - L.x * 0.4, 0.15, 0.85);
       const cA = Math.round(lerp(132, 186, leftLit));
       const cB = Math.round(lerp(132, 186, 1 - leftLit));
-      deckGrad.addColorStop(0, `rgb(${cA}, ${cA + 4}, ${cA + 10})`);
-      deckGrad.addColorStop(1, `rgb(${cB}, ${cB + 4}, ${cB + 10})`);
+      deckGrad.addColorStop(0, `rgb(${cA}, ${cA - 14}, ${cA - 27})`);
+      deckGrad.addColorStop(1, `rgb(${cB}, ${cB - 14}, ${cB - 27})`);
       drawPoly(ctx, [deckTL, deckTR, deckBR, deckBL], deckGrad, "rgba(255, 255, 255, 0.22)", 1);
 
       // Chamfered 45-degree front stone bevel (catches subtle specular rim)
       const bevelLum = Math.round(lerp(90, 148, clamp(0.5 + L.z * 0.45, 0, 1)));
-      drawPoly(ctx, [deckBL, deckBR, bevelBR, bevelBL], `rgb(${bevelLum}, ${bevelLum + 4}, ${bevelLum + 10})`, "rgba(255, 255, 255, 0.18)", 1);
+      drawPoly(ctx, [deckBL, deckBR, bevelBR, bevelBL], `rgb(${bevelLum}, ${bevelLum - 14}, ${bevelLum - 27})`, "rgba(255, 255, 255, 0.18)", 1);
 
       // Vertical front plinth riser
       const riserLum = Math.round(lerp(36, 68, clamp(0.5 + L.z * 0.4, 0, 1)));
-      drawPoly(ctx, [bevelBL, bevelBR, riserBR, riserBL], `rgb(${riserLum}, ${riserLum + 5}, ${riserLum + 13})`, null);
+      drawPoly(ctx, [bevelBL, bevelBR, riserBR, riserBL], `rgb(${riserLum}, ${riserLum - 8}, ${riserLum - 18})`, null);
 
       // Projected Cast Shadow clipped cleanly to the top stone deck!
       const contactX = SPHERE_CX;
@@ -981,8 +984,8 @@
       const cy = 74;
       const r = 36;
       ctx.save();
-      ctx.fillStyle = "rgba(6, 11, 20, 0.72)";
-      ctx.strokeStyle = "rgba(196, 224, 255, 0.22)";
+      ctx.fillStyle = "rgba(41, 22, 14, 0.72)";
+      ctx.strokeStyle = "rgba(255, 206, 160, 0.22)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.arc(cx, cy, r + 8, 0, Math.PI * 2);
@@ -990,7 +993,7 @@
       ctx.stroke();
 
       // Orbit ring
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
+      ctx.strokeStyle = "rgba(255, 133, 67, 0.35)";
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
       ctx.arc(cx, cy, r - 6, 0, Math.PI * 2);
@@ -998,7 +1001,7 @@
       ctx.setLineDash([]);
 
       // Mini sphere dot
-      ctx.fillStyle = "#dbe7f6";
+      ctx.fillStyle = "#ffe1bc";
       ctx.beginPath();
       ctx.arc(cx, cy, 7, 0, Math.PI * 2);
       ctx.fill();
@@ -1020,7 +1023,7 @@
       ctx.fill();
 
       ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
-      ctx.fillStyle = "#c4e0ff";
+      ctx.fillStyle = "#ffdaae";
       ctx.textAlign = "center";
       ctx.fillText(`KEY ${state.azimuthDeg} deg`, cx, cy + r + 22);
       void L;
@@ -1076,19 +1079,19 @@
       ctx.save();
       callouts.forEach((c) => {
         const isHi = selectedZone === c.zone;
-        ctx.strokeStyle = isHi ? "#38bdf8" : "rgba(196, 224, 255, 0.56)";
+        ctx.strokeStyle = isHi ? "#ff8949" : "rgba(255, 206, 160, 0.56)";
         ctx.lineWidth = isHi ? 2 : 1.1;
         ctx.beginPath();
         ctx.moveTo(c.pt.x, c.pt.y);
         ctx.lineTo(c.lx, c.ly);
         ctx.stroke();
 
-        ctx.fillStyle = isHi ? "#38bdf8" : "#f3f7fd";
+        ctx.fillStyle = isHi ? "#ff8949" : "#fff7e7";
         ctx.beginPath();
         ctx.arc(c.pt.x, c.pt.y, isHi ? 4.5 : 3.2, 0, Math.PI * 2);
         ctx.fill();
 
-        drawBadge(ctx, c.lx, c.ly, c.label, isHi ? "#38bdf8" : "rgba(196, 224, 255, 0.42)");
+        drawBadge(ctx, c.lx, c.ly, c.label, isHi ? "#ff8949" : "rgba(255, 206, 160, 0.42)");
       });
       ctx.restore();
     }
@@ -1106,7 +1109,7 @@
         valueStripEl.innerHTML = VALUE_ZONE_MAP.map((item, idx) => {
           const pct = Math.round(lerp(hi, lo, idx / 8));
           const rgb = Math.round((pct / 100) * 255);
-          const ink = pct > 52 ? "#0a1220" : "#f3f7fd";
+          const ink = pct > 52 ? "#0a1220" : "#fff7e7";
           const active = idx === state.selectedStep;
           return `
             <button
@@ -1355,8 +1358,8 @@
 
       return `
         <g fill="none" stroke="#f8fafc" stroke-opacity="0.65" stroke-width="2">${rects.join("")}</g>
-        <path d="${arcs.join(" ")}" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>
-        <circle cx="${eyeX.toFixed(1)}" cy="${eyeY.toFixed(1)}" r="16" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="3"/>
+        <path d="${arcs.join(" ")}" fill="none" stroke="#ff8949" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="${eyeX.toFixed(1)}" cy="${eyeY.toFixed(1)}" r="16" fill="rgba(255,133,67,0.22)" stroke="#ff8949" stroke-width="3"/>
         <circle cx="${eyeX.toFixed(1)}" cy="${eyeY.toFixed(1)}" r="5" fill="#ffffff"/>
       `;
     }
@@ -1375,7 +1378,7 @@
             <line x1="0" y1="${y1}" x2="1600" y2="${y1}"/>
             <line x1="0" y1="${y2}" x2="1600" y2="${y2}"/>
           </g>
-          <g fill="rgba(56,189,248,0.26)" stroke="#38bdf8" stroke-width="3">
+          <g fill="rgba(255,133,67,0.26)" stroke="#ff8949" stroke-width="3">
             ${pts.map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="18"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="#ffffff" stroke="none"/>`).join("")}
           </g>
         `;
@@ -1393,13 +1396,13 @@
             <line x1="0" y1="1000" x2="1600" y2="0"/>
             <line x1="0" y1="0" x2="1600" y2="1000"/>
           </g>
-          <g stroke="#38bdf8" stroke-opacity="0.92" stroke-width="2.4" stroke-dasharray="10 7">
+          <g stroke="#ff8949" stroke-opacity="0.92" stroke-width="2.4" stroke-dasharray="10 7">
             <line x1="0" y1="0" x2="625" y2="1000"/>
             <line x1="1600" y1="1000" x2="975" y2="0"/>
             <line x1="1600" y1="0" x2="975" y2="1000"/>
             <line x1="0" y1="1000" x2="625" y2="0"/>
           </g>
-          <g fill="rgba(29,99,255,0.34)" stroke="#ffffff" stroke-width="2.5">
+          <g fill="rgba(214,67,9,0.34)" stroke="#ffffff" stroke-width="2.5">
             <circle cx="449.4" cy="719.1" r="14"/>
             <circle cx="1150.6" cy="280.9" r="14"/>
             <circle cx="449.4" cy="280.9" r="14"/>
@@ -1416,7 +1419,7 @@
       const colRects = [];
       for (let i = 0; i < cols; i++) {
         const cx = margin + i * (colW + gutter);
-        colRects.push(`<rect x="${cx.toFixed(1)}" y="0" width="${colW.toFixed(1)}" height="1000" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.68)" stroke-width="1.5"/>`);
+        colRects.push(`<rect x="${cx.toFixed(1)}" y="0" width="${colW.toFixed(1)}" height="1000" fill="rgba(255,133,67,0.16)" stroke="rgba(255,133,67,0.68)" stroke-width="1.5"/>`);
       }
       const rows = [140, 320, 500, 680, 860];
       const rowLines = rows.map((ry) => `<line x1="0" y1="${ry}" x2="1600" y2="${ry}" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" stroke-dasharray="6 6"/>`).join("");
@@ -1728,7 +1731,7 @@
       if (!hashId) return;
       const target = document.getElementById(hashId);
       if (target && target.classList.contains("era-card")) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        target.scrollIntoView({ block: "start" });
         target.classList.add("is-target-flash");
         setTimeout(() => target.classList.remove("is-target-flash"), 1600);
       }

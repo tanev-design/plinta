@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en" data-base="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function(){
+      try {
+        var t = localStorage.getItem("craftAtlasTheme");
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        var d = document.documentElement;
+        d.classList.add("no-theme-anim");
+        d.setAttribute("data-theme", t);
+        d.style.colorScheme = t;
+        var l = localStorage.getItem("craftAtlasLangV4") || "en";
+        d.setAttribute("lang", l);
+        d.setAttribute("data-lang", l);
+        d.setAttribute("data-dual", l === "bg" ? "true" : "false");
+        d.setAttribute("data-base", "");
+      } catch(e) {}
+    })();
+  </script>
+  <title>Open AI Hub (782 Free Courses, Local LLMs, MCP &amp; Agents) | Plinta</title>
+  <meta name="description" content="Searchable open directory of 782 verified public AI resources: free university courses, zero-cost inference APIs, local LLMs, MCP servers, coding agents, free GPUs, multimodal models, and handbooks.">
+  <meta property="og:title" content="Plinta Open AI Hub (782 Verified Public Resources)">
+  <meta property="og:description" content="Free AI courses, open-weight models, MCP servers, coding agents, local runtimes, and GPU notebooks filterable by VRAM, license, and topic.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="og-image.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/plinta-os.css">
+  <link rel="stylesheet" href="css/ai-hub.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Plinta Open AI Hub",
+    "description": "Searchable open directory of 782 verified public AI courses, free APIs, local LLMs, agents, MCP servers, GPU notebooks, and handbooks.",
+    "inLanguage": ["en", "bg"],
+    "isAccessibleForFree": true,
+    "license": "https://opensource.org/licenses/MIT"
+  }
+  </script>
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link" data-i18n="skip">Skip to main content</a>
+  <div id="page-curtain" class="page-curtain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand-mark">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="currentColor"><path d="M7 3H23C31 3 35 8 33 15C31.5 21 26 25 19 25H13L16 18H20C23 18 25 16.5 25 14C25 12 23.5 10 21 10H4Z M8 13H16L7 34H0Z"/></svg>
+        </span>
+        <span>Plinta</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul id="primary-nav-list" class="nav-links">
+          <li><a href="ai-hub.html" class="nav-link" aria-current="page" data-i18n="navAiHub">AI Hub</a></li>
+          <li><a href="tools.html" class="nav-link" data-i18n="navTools">Tools (47)</a></li>
+          <li><a href="articles.html" class="nav-link" data-i18n="navArticles">Articles</a></li>
+          <li><a href="history.html" class="nav-link" data-i18n="navHistory">History</a></li>
+          <li><a href="godmode.html" class="nav-link" data-i18n="navGodMode">God-Mode</a></li>
+          <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">Prompts</a></li>
+          <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" id="header-cmdk-trigger" class="header-cmdk-btn" title="Search everything (Ctrl+K)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span class="sr-only">Search everything </span><span>Ctrl K</span></button>
+        <button type="button" id="theme-toggle" class="theme-switch" aria-pressed="false" aria-label="Toggle dark theme" data-i18n-title="themeTitle" title="Switch Dark / Light Theme">
+          <span class="theme-switch-thumb" aria-hidden="true"></span>
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+
+        <div class="lang-dropdown">
+          <button type="button" id="lang-trigger" class="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu">
+            <span id="lang-trigger-flag" class="flag-wrap"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#C8102E" stroke-width="1.6"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="4.5"/><path d="M12 0V16M0 8H24" stroke="#C8102E" stroke-width="2.5"/></svg></span>
+            <span id="lang-trigger-name">English</span>
+            <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
+          <div id="lang-menu" class="lang-menu" role="listbox" aria-label="Choose Language"></div>
+        </div>
+
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="primary-nav-list" aria-label="Menu">
+          <svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.8"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main-content" class="hub-main">
+    <div class="hub-shell">
+      <section class="hub-head" aria-labelledby="hub-h1">
+        <div>
+          <h1 id="hub-h1" class="hub-title">
+            <span class="hub-lang-en">The Open AI Hub</span>
+            <span class="hub-lang-bg">Отвореният AI хъб</span>
+          </h1>
+          <p class="hub-lead">
+            <span class="hub-lang-en">782 verified public courses, free inference APIs, local LLM runners, MCP servers, coding agents, GPU notebooks, multimodal models, and handbooks. Zero paywalls, zero logins, 100% browser-local filtering.</span>
+            <span class="hub-lang-bg">782 проверени публични курса, безплатни API планове, локални LLM сървъри, MCP сървъри, coding агенти, GPU тетрадки, мултимодални модели и книги. Без регистрации, без платени стени, с мигновено локално филтриране.</span>
+          </p>
+        </div>
+
+        <div class="hub-head-actions">
+          <a href="tools.html#ai-vram" class="hub-action-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
+            <span class="hub-lang-en">VRAM Calc</span>
+            <span class="hub-lang-bg">VRAM калкулатор</span>
+          </a>
+          <button type="button" id="hub-export-md" class="hub-action-btn hub-action-btn--accent">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="hub-lang-en">Export Markdown</span>
+            <span class="hub-lang-bg">Изнеси Markdown</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="hub-layout">
+        <aside aria-label="AI Hub categories">
+          <div id="hub-rail" class="hub-rail"></div>
+        </aside>
+
+        <div class="hub-content">
+          <section class="hub-toolbar" aria-label="Search and filter AI resources">
+            <div class="hub-search-row">
+              <div class="hub-search-wrap">
+                <svg class="hub-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <label for="hub-search" class="sr-only">Search AI resources</label>
+                <input id="hub-search" class="hub-search-input" type="search" placeholder="Search 782 courses, models, MCPs, tools..." autocomplete="off">
+                <button type="button" id="hub-search-clear" class="hub-search-clear" aria-label="Clear search" hidden>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+
+              <label for="hub-vram" class="sr-only">Filter by GPU VRAM</label>
+              <select id="hub-vram" class="hub-select">
+                <option value="0">GPU VRAM: Any</option>
+                <option value="8">Fits &lt;= 8 GB VRAM</option>
+                <option value="12">Fits &lt;= 12 GB VRAM</option>
+                <option value="16">Fits &lt;= 16 GB VRAM</option>
+                <option value="24">Fits &lt;= 24 GB VRAM</option>
+              </select>
+
+              <label for="hub-sort" class="sr-only">Sort resources</label>
+              <select id="hub-sort" class="hub-select">
+                <option value="popular">Sort: Most Popular</option>
+                <option value="featured">Sort: Featured First</option>
+                <option value="alpha">Sort: A to Z</option>
+                <option value="vram">Sort: Lowest VRAM</option>
+              </select>
+            </div>
+
+            <div class="hub-filter-row">
+              <div class="hub-toggles">
+                <button type="button" id="hub-chip-open" class="hub-chip" aria-pressed="false">Open Source</button>
+                <button type="button" id="hub-chip-free" class="hub-chip" aria-pressed="false">Free / $0</button>
+                <button type="button" id="hub-chip-beginner" class="hub-chip" aria-pressed="false">Beginner</button>
+                <button type="button" id="hub-chip-reset" class="hub-chip" hidden>Reset filters</button>
+              </div>
+              <div id="hub-result-meta" class="hub-result-meta" aria-live="polite">782 resources</div>
+            </div>
+          </section>
+
+          <section class="hub-sec-bar" aria-live="polite">
+            <div class="hub-sec-top">
+              <h2 id="hub-sec-title" class="hub-sec-title">Complete Open AI Index</h2>
+            </div>
+            <p id="hub-sec-desc" class="hub-sec-desc">Verified official courses, free inference APIs, local LLM engines, agent harnesses, MCP servers, GPU notebooks, multimodal models, and handbooks.</p>
+            <div id="hub-subchips" class="hub-subchips" hidden></div>
+          </section>
+
+          <section id="hub-featured" class="hub-featured" aria-labelledby="hub-featured-heading">
+            <div class="hub-featured-head">
+              <h2 id="hub-featured-heading" class="hub-featured-heading">Plinta Curated Highlights</h2>
+              <a id="hub-vram-calc-link" href="tools.html#ai-vram" class="hub-featured-link">Calculate exact GPU fit -&gt;</a>
+            </div>
+            <div id="hub-featured-grid" class="hub-featured-grid"></div>
+          </section>
+
+          <section class="hub-ledger" aria-label="AI resource ledger">
+            <div class="hub-ledger-head" aria-hidden="true">
+              <span id="hub-col-resource">Resource</span>
+              <span id="hub-col-category">Category</span>
+              <span id="hub-col-specs">Specs &amp; Access</span>
+              <span id="hub-col-action" style="text-align:right;">Action</span>
+            </div>
+            <div id="hub-ledger-body"></div>
+            <div id="hub-more-bar" class="hub-more-bar" hidden>
+              <span id="hub-more-text" class="hub-result-meta"></span>
+              <button type="button" id="hub-more-btn" class="hub-action-btn"></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="hub-toast" class="hub-toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div>
+          <h2 class="footer-cta-title" data-i18n="supportTitle">Build &amp; ship better sites for free</h2>
+          <p class="footer-cta-sub" data-i18n="supportDesc">Open-source visual craft education, 47 browser-local tools, 782-resource AI Hub, bilingual engineering notes, and the Plinta auto-routing AI skill.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footerResources">Resources</h3>
+          <ul class="footer-col-links">
+            <li><a href="ai-hub.html" data-i18n="navAiHub">AI Hub</a></li>
+            <li><a href="tools.html" data-i18n="navTools">Tools (47)</a></li>
+            <li><a href="articles.html" data-i18n="navArticles">Articles</a></li>
+            <li><a href="history.html" data-i18n="navHistory">History</a></li>
+            <li><a href="godmode.html" data-i18n="navGodMode">God-Mode</a></li>
+            <li><a href="prompts.html" data-i18n="navAiPrompts">Prompts</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title" data-i18n="footerProject">Project</h3>
+          <ul class="footer-col-links">
+            <li><a href="roadmap.html" data-i18n="navRoadmap">Roadmap</a></li>
+            <li><a href="data/ai-hub.json">ai-hub.json (MIT)</a></li>
+            <li><a href="rss.xml">RSS Feed</a></li>
+            <li><a href="llms.txt">llms.txt</a></li>
+            <li><a href="https://github.com/tanev-design/plinta" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-meta-bar">
+        <span data-i18n="footerTag">Open 14-Language Visual Reference for Modern AI Web Designers</span>
+        <span data-i18n="footerLegal">MIT License, Zero Tracking, Zero Paywalls</span>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-stage">
+      <div class="footer-ember-glow" aria-hidden="true"></div>
+      <a href="#top" class="footer-wordmark" aria-label="Back to top of Plinta">Plinta</a>
+    </div>
+  </footer>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/flags-and-icons.js" defer></script>
+  <script src="js/plinta-i18n.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/data-ai-hub.js" defer></script>
+  <script src="js/ai-hub.js" defer></script>
+  <script src="js/plinta-shell.js" defer></script>
+</body>
+</html>

@@ -70,6 +70,22 @@
   }
 
   window.CRAFT_T = t;
+  window.CRAFT_GET_TERMS = getAllTerms;
+  let termLoad;
+  window.CRAFT_LOAD_TERMS = function () {
+    if (!termLoad) {
+      termLoad = import("./plinta-terms.js").then(() => {
+        initGlossary();
+        return true;
+      }).catch(() => {
+        termLoad = null;
+        const ledger = document.getElementById("terms-ledger");
+        if (ledger) ledger.textContent = currentLang === "bg" ? "Речникът не се зареди." : "Could not load the glossary.";
+        return false;
+      });
+    }
+    return termLoad;
+  };
   window.CRAFT_GET_LANG = () => currentLang;
 
   let currentLang = localStorage.getItem(STORAGE_LANG) || "en";
@@ -277,13 +293,13 @@
       };
 
       const ORBIT_VIEWS = {
-        overview: `<div class="plinta-wb-kpi-grid"><div class="plinta-wb-kpi"><span>GATE CHECKS</span><strong style="color:#4ade80;">16 / 16</strong></div><div class="plinta-wb-kpi"><span>RELOAD CLS</span><strong>0.000</strong></div><div class="plinta-wb-kpi"><span>LOCAL TOOLS</span><strong>44</strong></div><div class="plinta-wb-kpi"><span>TERMS</span><strong>660</strong></div></div><div class="plinta-wb-audit-list" style="margin-top:8px;"><div class="plinta-wb-audit-row"><span>/llms.txt</span><span class="plinta-wb-pill is-ok">Ready</span></div><div class="plinta-wb-audit-row"><span>/openapi.json</span><span class="plinta-wb-pill is-ok">Valid</span></div><div class="plinta-wb-audit-row"><span>Branch Dispatch</span><span class="plinta-wb-pill is-blue">Isolated</span></div></div>`,
+        overview: `<div class="plinta-wb-kpi-grid"><div class="plinta-wb-kpi"><span>GATE CHECKS</span><strong style="color:var(--signal-ok);">16 / 16</strong></div><div class="plinta-wb-kpi"><span>RELOAD CLS</span><strong>0.000</strong></div><div class="plinta-wb-kpi"><span>LOCAL TOOLS</span><strong>44</strong></div><div class="plinta-wb-kpi"><span>TERMS</span><strong>660</strong></div></div><div class="plinta-wb-audit-list" style="margin-top:8px;"><div class="plinta-wb-audit-row"><span>/llms.txt</span><span class="plinta-wb-pill is-ok">Ready</span></div><div class="plinta-wb-audit-row"><span>/openapi.json</span><span class="plinta-wb-pill is-ok">Valid</span></div><div class="plinta-wb-audit-row"><span>Branch Dispatch</span><span class="plinta-wb-pill is-blue">Isolated</span></div></div>`,
         security: `<div class="plinta-wb-audit-list"><div class="plinta-wb-audit-row"><span>Prompt Secret Scan</span><span class="plinta-wb-pill is-ok">0 leaks</span></div><div class="plinta-wb-audit-row"><span>OAuth Vault Layer</span><span class="plinta-wb-pill is-blue">Pinned</span></div><div class="plinta-wb-audit-row"><span>Write Actions</span><span class="plinta-wb-pill is-amber">Gated</span></div><div class="plinta-wb-audit-row"><span>Client Uploads</span><span class="plinta-wb-pill is-ok">0 bytes</span></div></div>`,
         routines: `<div class="plinta-wb-audit-list"><div class="plinta-wb-audit-row"><span>Mon 08:00 Link Check</span><span class="plinta-wb-pill is-ok">Fresh chat</span></div><div class="plinta-wb-audit-row"><span>Fri 17:00 CWV Audit</span><span class="plinta-wb-pill is-blue">Scheduled</span></div><div class="plinta-wb-audit-row"><span>Pre-Ship Gate</span><span class="plinta-wb-pill is-amber">Auto</span></div></div>`
       };
 
       const PLATES = {
-        plinth: { title: "Architectural Plinth \u00b7 Proportion & Subtraction", ratio: "16:9 Uncropped Plate", img: "assets/plinta/hero-plinth.jpg", desc: "Every movement in the Plinta Museum pairs an uncropped 16:9 bespoke study with its real historical origin, HEX palette, and copyable AI art-direction prompt." },
+        plinth: { title: "Architectural Plinth \u00b7 Proportion & Subtraction", ratio: "16:9 Uncropped Plate", img: "assets/plinta/amber-plinth.jpg", desc: "Every movement in the Plinta Museum pairs an uncropped 16:9 bespoke study with its real historical origin, HEX palette, and copyable AI art-direction prompt." },
         bauhaus: { title: "Bauhaus (1919-1933) \u00b7 Form Follows Function", ratio: "Weimar / Dessau", img: "assets/plinta/era-bauhaus-swiss.jpg", desc: "Stripped ornament down to primary geometry, honest materials, and industrial clarity. Direct ancestor of modern design tokens and modular component systems." },
         swiss: { title: "Swiss International Style (1957) \u00b7 Mathematical Grid", ratio: "Zurich / Basel", img: "assets/plinta/era-09-swiss-grid.jpg", desc: "Asymmetric column grids, flush-left sans-serif hierarchy, objective photography, and generous negative space that powers clean modern dashboards." },
         spatial: { title: "Spatial & Tactile UI (2024-2026) \u00b7 Optical Depth", ratio: "Modern Digital", img: "assets/plinta/era-13-spatial-ui.jpg", desc: "Translucent 1px hairline strokes, physically grounded spring physics, dual-temperature ambient lighting, and calm dark luminance ladders." }
@@ -394,15 +410,15 @@
           if (titleEl) titleEl.textContent = "OKLCH Dual-Theme Token Builder";
           if (linkEl) linkEl.href = "tools.html#css-color";
           ctrlEl.innerHTML = `
-            <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:#d4d4d8;">
-              <span>Brand Hue Angle</span><span id="wb-oklch-val" style="color:#5c8fff;">${h} deg</span>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:var(--ink);">
+              <span>Brand Hue Angle</span><span id="wb-oklch-val" style="color:var(--accent);">${h} deg</span>
             </label>
             <input type="range" id="wb-oklch-hue" min="0" max="360" value="${h}" aria-label="Brand Hue Angle">
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:40px;">
-              <div style="border-radius:8px;background:#08090b;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Void</div>
-              <div style="border-radius:8px;background:#111214;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Card</div>
-              <div id="wb-sw-accent" style="border-radius:8px;background:oklch(0.60 0.21 ${h});display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#fff;">Primary</div>
-              <div id="wb-sw-comp" style="border-radius:8px;background:oklch(0.76 0.17 ${warm});display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#08090b;">Warm</div>
+              <div style="border-radius:8px;color:#fff;background:#08090b;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Void</div>
+              <div style="border-radius:8px;color:#fff;background:#111214;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Card</div>
+              <div id="wb-sw-accent" style="border-radius:8px;background:oklch(0.60 0.21 ${h});display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#fff;"><span class="sample-label">Primary</span></div>
+              <div id="wb-sw-comp" style="border-radius:8px;background:oklch(0.76 0.17 ${warm});display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#08090b;"><span class="sample-label">Warm</span></div>
             </div>`;
           outEl.textContent = `:root {\n  --ground: #08090b;\n  --surface: #111214;\n  --accent: oklch(0.60 0.21 ${h});\n  --warm:   oklch(0.76 0.17 ${warm});\n}`;
           const slider = document.getElementById("wb-oklch-hue");
@@ -435,8 +451,8 @@
           if (titleEl) titleEl.textContent = "Fluid clamp() Typography Calculator";
           if (linkEl) linkEl.href = "tools.html#css-clamp";
           ctrlEl.innerHTML = `
-            <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:#d4d4d8;">
-              <span>Max Heading Size (at 1280px)</span><span id="wb-clamp-val" style="color:#ffb800;">64 px</span>
+            <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:var(--ink);">
+              <span>Max Heading Size (at 1280px)</span><span id="wb-clamp-val" style="color:var(--signal-warn);">64 px</span>
             </label>
             <input type="range" id="wb-clamp-max" min="36" max="96" value="64" aria-label="Max Heading Size">`;
           const calcClamp = (maxPx) => {
@@ -733,7 +749,17 @@
   /* ------------------------------------------------------------------------
      4. 14-LANGUAGE CUSTOM SVG FLAG POPOVER
      ------------------------------------------------------------------------ */
-  function applyLanguage(langCode) {
+  let languageRequest = 0;
+  async function applyLanguage(langCode) {
+    const request = ++languageRequest;
+    if (!window.CRAFT_I18N?.[langCode]) {
+      const pack = { de:"a", es:"a", fr:"a", it:"a", pt:"b", nl:"b", pl:"b", tr:"b", el:"c", ro:"c", uk:"c", ja:"c" }[langCode];
+      if (pack) {
+        try { await import("./i18n-locales-" + pack + ".js"); }
+        catch { langCode = "en"; }
+      } else langCode = "en";
+      if (request !== languageRequest) return;
+    }
     const dict = (window.CRAFT_I18N && window.CRAFT_I18N[langCode]) || (window.CRAFT_I18N && window.CRAFT_I18N.en) || {};
     const langObj = (window.CRAFT_LANGUAGES || []).find((l) => l.code === langCode) || { code: "en", name: "English", short: "EN" };
     currentLang = langCode;
@@ -888,7 +914,7 @@
 
     let activeCat = "all";
     let activeLevel = "all";
-    let query = "";
+    let query = searchInput?.value || "";
     let visibleLimit = 18;
     let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_MASTERED) || "[]"));
 
@@ -1147,7 +1173,10 @@
               <span class="term-cat">${escapeHtml(catLabel)}</span>
             </div>
             <p class="prompt-why">${escapeHtml(why)}</p>
-            <pre class="prompt-code-box">${escapeHtml(finalPrompt)}</pre>
+            <details class="pw-fold">
+              <summary>${showBg ? "Преглед на промпта" : "Preview prompt"}</summary>
+              <pre class="prompt-code-box">${escapeHtml(finalPrompt)}</pre>
+            </details>
             <div class="prompt-card-foot">
               <span class="mono" style="font-size:11.5px;color:var(--muted);">${escapeHtml(t("promptLangNote", "English Prompt (AI-Optimized)"))}</span>
               <button type="button" class="copy-prompt-btn" data-copy-id="${escapeHtml(p.id)}">
@@ -1355,7 +1384,7 @@
     initScrollChrome();
     initInteractiveShowcases();
     initProductionGate();
-    initGlossary();
+    if (window.CRAFT_TERMS) initGlossary();
     initPromptBlueprints();
     initCreatorsAndSupport();
     initRoadmap();

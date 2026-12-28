@@ -2,7 +2,7 @@
 <html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="color-scheme" content="light dark">
   <script>
     (function(){
@@ -31,15 +31,15 @@
   <meta property="og:title" content="Plinta | Universal Local Browser OS, Articles, Design History &amp; AI Skill">
   <meta property="og:description" content="47 browser-local tools, bilingual engineering articles, 13-era Design & Art History Museum, 660 terms, 9 live visual labs, and the Plinta auto-routing Agent Skill.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/plinta/hero-plinth.jpg">
+  <meta property="og:image" content="assets/plinta/amber-plinth.jpg">
   <link rel="alternate" type="application/rss+xml" title="Plinta Engineering Articles" href="rss.xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" href="assets/plinta/forms/0.webp" as="image" fetchpriority="high">
 
   <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/plinta/hero-plinth.jpg" as="image" fetchpriority="high">
 
   <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
@@ -66,6 +66,8 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/sketches.css">
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link" data-i18n="skipLink">Skip to content</a>
@@ -75,36 +77,19 @@
     <div class="header-inner">
       <a href="index.html" class="brand-mark">
         <span class="brand-glyph" aria-hidden="true">
-          <svg viewBox="0 0 64 64" fill="none">
-            <defs>
-              <linearGradient id="plintaHdrWarm" x1="10" y1="12" x2="36" y2="54" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffb800"/>
-                <stop offset="55%" stop-color="#ff9a3c"/>
-                <stop offset="100%" stop-color="#e87918"/>
-              </linearGradient>
-              <linearGradient id="plintaHdrCool" x1="54" y1="10" x2="28" y2="52" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#29abe2"/>
-                <stop offset="52%" stop-color="#2f7bf6"/>
-                <stop offset="100%" stop-color="#1a5fdf"/>
-              </linearGradient>
-            </defs>
-            <path d="M13 33.5L23.5 14.5C24.4 12.9 26.1 12 27.9 12H34.5L24.2 31H30.8L25.5 41.2H16.2C12.8 41.2 11.1 37 13 33.5Z" fill="url(#plintaHdrWarm)"/>
-            <path d="M15.5 41.2H31.2L26.8 52H18.4C14.8 52 12.6 48.2 14.1 44.8L15.5 41.2Z" fill="#d97706"/>
-            <path d="M51 30.5L40.5 49.5C39.6 51.1 37.9 52 36.1 52H29.5L39.8 33H33.2L38.5 22.8H47.8C51.2 22.8 52.9 27 51 30.5Z" fill="url(#plintaHdrCool)"/>
-            <path d="M48.5 22.8H32.8L37.2 12H45.6C49.2 12 51.4 15.8 49.9 19.2L48.5 22.8Z" fill="#1a5fdf"/>
-          </svg>
+          <svg viewBox="0 0 36 36" fill="currentColor"><path d="M7 3H23C31 3 35 8 33 15C31.5 21 26 25 19 25H13L16 18H20C23 18 25 16.5 25 14C25 12 23.5 10 21 10H4Z M8 13H16L7 34H0Z"/></svg>
         </span>
         <span>Plinta</span>
       </a>
 
       <nav aria-label="Primary Navigation">
         <ul id="primary-nav-list" class="nav-links">
+          <li><a href="ai-hub.html" class="nav-link" data-i18n="navAiHub">AI Hub</a></li>
           <li><a href="tools.html" class="nav-link" data-i18n="navTools">Tools (47)</a></li>
           <li><a href="articles.html" class="nav-link" data-i18n="navArticles">Articles</a></li>
           <li><a href="history.html" class="nav-link" data-i18n="navHistory">History</a></li>
           <li><a href="godmode.html" class="nav-link" data-i18n="navGodMode">God-Mode</a></li>
           <li><a href="prompts.html" class="nav-link" data-i18n="navAiPrompts">Prompts</a></li>
-          <li><a href="#encyclopedia" class="nav-link" data-i18n="navGlossary">Glossary</a></li>
           <li><a href="roadmap.html" class="nav-link" data-i18n="navRoadmap">Roadmap</a></li>
         </ul>
       </nav>
@@ -154,11 +139,15 @@
         <p class="hero-lead" data-i18n="heroLead">47 browser-local tools (incl. Local AI/LLM), bilingual engineering articles, 13 eras of design history, 660 terms with 3-second analogies, 9 visual labs, and one auto-routing AI skill.</p>
 
         <div class="hero-actions">
-          <a href="tools.html" class="btn btn-primary">
-            <span data-i18n="navTools">Tools (47)</span>
+          <a href="ai-hub.html" class="btn btn-primary">
+            <span data-i18n="navAiHub">AI Hub</span>
             <span class="btn-arrow" aria-hidden="true">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.8"/></svg>
             </span>
+          </a>
+
+          <a href="tools.html" class="btn btn-secondary">
+            <span data-i18n="navTools">Tools (47)</span>
           </a>
 
           <button
@@ -202,7 +191,7 @@
                   <span>Local Tools</span>
                 </button>
                 <button type="button" class="plinta-wb-tab" role="tab" id="wb-tab-router" data-wb-tab="router" aria-selected="false" aria-controls="wb-panel-router" tabindex="-1">
-                  <span class="plinta-wb-tab-dot" style="background:#29abe2;" aria-hidden="true"></span>
+                  <span class="plinta-wb-tab-dot" style="background:var(--accent);" aria-hidden="true"></span>
                   <span>Skill Router</span>
                 </button>
                 <button type="button" class="plinta-wb-tab" role="tab" id="wb-tab-history" data-wb-tab="history" aria-selected="false" aria-controls="wb-panel-history" tabindex="-1">
@@ -272,7 +261,7 @@
               <aside class="plinta-wb-orbit" aria-label="Docked workspace inspector">
                 <div class="plinta-wb-orbit-bar">
                   <span>localhost:4400</span>
-                  <span style="color:#4ade80;">LIVE</span>
+                  <span style="color:var(--signal-ok);">LIVE</span>
                 </div>
                 <div class="plinta-wb-orbit-tabs" role="tablist" aria-label="Inspector views">
                   <button type="button" class="plinta-wb-orbit-tab is-active" role="tab" aria-selected="true" data-wb-orbit="overview">Overview</button>
@@ -281,7 +270,7 @@
                 </div>
                 <div id="wb-orbit-body">
                   <div class="plinta-wb-kpi-grid">
-                    <div class="plinta-wb-kpi"><span>GATE CHECKS</span><strong style="color:#4ade80;">16 / 16</strong></div>
+                    <div class="plinta-wb-kpi"><span>GATE CHECKS</span><strong style="color:var(--signal-ok);">16 / 16</strong></div>
                     <div class="plinta-wb-kpi"><span>RELOAD CLS</span><strong>0.000</strong></div>
                     <div class="plinta-wb-kpi"><span>LOCAL TOOLS</span><strong>47</strong></div>
                     <div class="plinta-wb-kpi"><span>TERMS</span><strong>660</strong></div>
@@ -316,19 +305,19 @@
               <div class="plinta-wb-main">
                 <div class="plinta-wb-main-head">
                   <h2 id="wb-tool-title" class="plinta-wb-main-title">OKLCH Dual-Theme Token Builder</h2>
-                  <a id="wb-tool-link" href="tools.html#css-color" class="plinta-wb-meta-btn" style="height:26px;font-size:11px;background:#181a20;color:#fafafa;border-color:rgba(255,255,255,0.12);">Open Full Studio &rarr;</a>
+                  <a id="wb-tool-link" href="tools.html#css-color" class="plinta-wb-meta-btn" style="height:26px;font-size:11px;background:var(--surface-alt);color:var(--ink);border-color:var(--line);">Open Full Studio &rarr;</a>
                 </div>
                 <div id="wb-tool-controls" style="display:grid;gap:10px;">
-                  <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:#d4d4d8;">
+                  <label style="display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:11.5px;color:var(--ink);">
                     <span>Brand Hue Angle</span>
-                    <span id="wb-oklch-val" style="color:#5c8fff;">252 deg</span>
+                    <span id="wb-oklch-val" style="color:var(--accent);">252 deg</span>
                   </label>
                   <input type="range" id="wb-oklch-hue" min="0" max="360" value="252" aria-label="Brand Hue Angle">
                   <div id="wb-oklch-bar" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:40px;">
-                    <div style="border-radius:8px;background:#08090b;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Void</div>
-                    <div style="border-radius:8px;background:#111214;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Card</div>
-                    <div id="wb-sw-accent" style="border-radius:8px;background:oklch(0.60 0.21 252);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#fff;">Primary</div>
-                    <div id="wb-sw-comp" style="border-radius:8px;background:oklch(0.76 0.17 72);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#08090b;">Warm</div>
+                    <div style="border-radius:8px;color:#fff;background:#08090b;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Void</div>
+                    <div style="border-radius:8px;color:#fff;background:#111214;border:1px solid rgba(255,255,255,0.12);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;">Card</div>
+                    <div id="wb-sw-accent" style="border-radius:8px;background:oklch(0.60 0.21 252);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#fff;"><span class="sample-label">Primary</span></div>
+                    <div id="wb-sw-comp" style="border-radius:8px;background:oklch(0.76 0.17 72);display:grid;place-items:center;font-family:var(--font-mono);font-size:10px;color:#08090b;"><span class="sample-label">Warm</span></div>
                   </div>
                 </div>
                 <pre id="wb-tool-out" class="plinta-wb-code">:root {
@@ -340,9 +329,9 @@
               </div>
 
               <aside class="plinta-wb-orbit" aria-label="Local privacy telemetry">
-                <div class="plinta-wb-orbit-bar"><span>Web Crypto &amp; Canvas</span><span style="color:#4ade80;">OFFLINE</span></div>
+                <div class="plinta-wb-orbit-bar"><span>Web Crypto &amp; Canvas</span><span style="color:var(--signal-ok);">OFFLINE</span></div>
                 <div class="plinta-wb-kpi-grid">
-                  <div class="plinta-wb-kpi"><span>UPLOADED</span><strong style="color:#4ade80;">0 B</strong></div>
+                  <div class="plinta-wb-kpi"><span>UPLOADED</span><strong style="color:var(--signal-ok);">0 B</strong></div>
                   <div class="plinta-wb-kpi"><span>SUITES</span><strong>7</strong></div>
                 </div>
                 <div class="plinta-wb-audit-list">
@@ -389,14 +378,14 @@ playbooks : 02-design-systems-and-ui.md
             13-motion-editorial-anti-slop.md
 cap       : 3 / 13 loaded (zero context rot)</pre>
                   </div>
-                  <pre class="plinta-wb-code" style="color:#a7f3d0;">[dispatch] git checkout -b agent/task-ui  -> worker isolated
+                  <pre class="plinta-wb-code" style="color:var(--signal-ok);">[dispatch] git checkout -b agent/task-ui  -> worker isolated
 [review]   blind session checks 390px + WCAG AA -> PASS
 [gate]     node skills/plinta/scripts/gate.mjs  -> 0 FAIL, 0 WARN -> GO</pre>
                 </div>
               </div>
 
               <aside class="plinta-wb-orbit" aria-label="Skill install & modes">
-                <div class="plinta-wb-orbit-bar"><span>SKILL.md v1.1</span><span style="color:#29abe2;">MIT</span></div>
+                <div class="plinta-wb-orbit-bar"><span>SKILL.md v1.1</span><span style="color:var(--accent);">MIT</span></div>
                 <div class="plinta-wb-audit-list">
                   <div class="plinta-wb-audit-row"><span>Playbooks</span><span class="plinta-wb-pill is-blue">13 files</span></div>
                   <div class="plinta-wb-audit-row"><span>Steering Modes</span><span class="plinta-wb-pill is-amber">9 modes</span></div>
@@ -435,13 +424,13 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
                   <span id="wb-plate-ratio" class="plinta-wb-pill is-amber">16:9 Uncropped Plate</span>
                 </div>
                 <div class="plinta-wb-plate-stage">
-                  <img id="wb-plate-img" src="assets/plinta/hero-plinth.jpg" alt="Minimalist limestone architectural plinth with sharp morning shadow geometry and cobalt prism beam" width="1344" height="756" fetchpriority="high">
+                  <img id="wb-plate-img" src="assets/plinta/amber-plinth.jpg" alt="An amber glass cube casts orange light across a travertine plinth in a sunlit gallery." width="1344" height="756" loading="lazy">
                 </div>
               </div>
 
               <aside class="plinta-wb-orbit" aria-label="Era visual DNA">
-                <div class="plinta-wb-orbit-bar"><span>Visual DNA</span><span style="color:#ffb800;">0 FACES</span></div>
-                <p id="wb-plate-desc" style="margin:0;font-size:12px;line-height:1.55;color:#a1a1aa;">Every movement in the Plinta Museum pairs an uncropped 16:9 bespoke study with its real historical origin, HEX palette, and copyable AI art-direction prompt.</p>
+                <div class="plinta-wb-orbit-bar"><span>Visual DNA</span><span style="color:var(--signal-warn);">0 FACES</span></div>
+                <p id="wb-plate-desc" style="margin:0;font-size:12px;line-height:1.55;color:var(--muted);">Every movement in the Plinta Museum pairs an uncropped 16:9 bespoke study with its real historical origin, HEX palette, and copyable AI art-direction prompt.</p>
                 <div class="plinta-wb-audit-list">
                   <div class="plinta-wb-audit-row"><span>Perspective Lab</span><span class="plinta-wb-pill is-ok">3D 1pt/2pt</span></div>
                   <div class="plinta-wb-audit-row"><span>Chiaroscuro</span><span class="plinta-wb-pill is-amber">Live Light</span></div>
@@ -984,7 +973,7 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
                 <span class="mono" style="display:block;font-size:11px;color:var(--dark-muted);" data-i18n="gateScoreLabel">LAUNCH SCORE</span>
                 <span id="gate-score-num" class="gate-score-num">0%</span>
               </div>
-              <span id="gate-status-text" style="font-size:13px;color:#f3f7fd;max-width:19ch;">0/16 Passed</span>
+              <span id="gate-status-text" style="font-size:13px;color:var(--ink);max-width:19ch;">0/16 Passed</span>
             </div>
           </div>
 
@@ -1146,6 +1135,8 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
         <div>
           <h3 class="footer-col-title" data-i18n="footerResources">Resources</h3>
           <ul class="footer-col-links">
+            <li><a href="ai-hub.html" data-i18n="navAiHub">AI Hub</a></li>
+
             <li><a href="tools.html" data-i18n="navTools">Tools (47)</a></li>
             <li><a href="articles.html" data-i18n="navArticles">Articles</a></li>
             <li><a href="history.html" data-i18n="navHistory">History</a></li>
@@ -1183,13 +1174,15 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
 
   <script src="js/config.js" defer></script>
   <script src="js/flags-and-icons.js" defer></script>
-  <script src="js/plinta-i18n.js" defer></script>
-  <script src="js/plinta-terms.js" defer></script>
+  <script src="js/i18n-ui.js" defer></script>
   <script src="js/data-history.js" defer></script>
   <script src="js/data-prompts.js" defer></script>
   <script src="js/data-creators.js" defer></script>
   <script src="js/labs.js" defer></script>
   <script src="js/app.js" defer></script>
   <script src="js/plinta-shell.js" defer></script>
+  <script src="js/sculpture.js" defer></script>
+  <script src="js/workspace.js" defer></script>
+  <script src="js/sketches.js" defer></script>
 </body>
 </html>

@@ -280,22 +280,22 @@
 
     // Deep obsidian-to-glacial cobalt architectural blueprint backdrop
     const bg = ctx.createLinearGradient(0, 0, width, height);
-    bg.addColorStop(0, "#060b14");
-    bg.addColorStop(0.55, "#0d2554");
-    bg.addColorStop(1, "#1454e6");
+    bg.addColorStop(0, "#2a100a");
+    bg.addColorStop(0.55, "#922305");
+    bg.addColorStop(1, "#f45708");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, width, height);
 
     // Subtle radial architectural horizon glow
     const glow = ctx.createRadialGradient(width * 0.5, height * 0.52, 20, width * 0.5, height * 0.52, width * 0.48);
-    glow.addColorStop(0, "rgba(56, 189, 248, 0.32)");
-    glow.addColorStop(0.6, "rgba(29, 99, 255, 0.10)");
+    glow.addColorStop(0, "rgba(255, 166, 85, 0.32)");
+    glow.addColorStop(0.6, "rgba(255, 98, 16, 0.10)");
     glow.addColorStop(1, "rgba(6, 11, 20, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
     // Precision blueprint coordinate grid
-    ctx.strokeStyle = "rgba(196, 224, 255, 0.09)";
+    ctx.strokeStyle = "rgba(255, 236, 201, 0.09)";
     ctx.lineWidth = 1;
     const step = Math.round(width / 24);
     for (let x = step; x < width; x += step) {
@@ -306,7 +306,7 @@
     }
 
     // Golden-ratio drafting geometry arcs
-    ctx.strokeStyle = "rgba(196, 224, 255, 0.24)";
+    ctx.strokeStyle = "rgba(255, 236, 201, 0.24)";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     ctx.arc(width * 0.5, height * 0.5, Math.min(width, height) * 0.34, 0, Math.PI * 2);
@@ -321,9 +321,9 @@
     const cx = width * 0.5;
     const baseY = height * 0.69;
     const tiers = [
-      { w: width * 0.44, h: height * 0.11, y: baseY - height * 0.11, c1: "#1d63ff", c2: "#0f3b8c", top: "#60a5fa" },
-      { w: width * 0.32, h: height * 0.105, y: baseY - height * 0.225, c1: "#eaf2ff", c2: "#9ab6dc", top: "#ffffff" },
-      { w: width * 0.20, h: height * 0.10, y: baseY - height * 0.335, c1: "#38bdf8", c2: "#0ea5e9", top: "#bae6fd" }
+      { w: width * 0.44, h: height * 0.11, y: baseY - height * 0.11, c1: "#ff6a16", c2: "#a52905", top: "#ffbc67" },
+      { w: width * 0.32, h: height * 0.105, y: baseY - height * 0.225, c1: "#fff6dc", c2: "#e6ad78", top: "#ffffff" },
+      { w: width * 0.20, h: height * 0.10, y: baseY - height * 0.335, c1: "#ff8a39", c2: "#e54408", top: "#ffd894" }
     ];
 
     // Ground cast shadow
@@ -354,8 +354,8 @@
     const sphereY = height * 0.28;
     const sg = ctx.createRadialGradient(sphereX - 14, sphereY - 14, 6, sphereX, sphereY, 44);
     sg.addColorStop(0, "#ffffff");
-    sg.addColorStop(0.4, "#38bdf8");
-    sg.addColorStop(1, "#0f3b8c");
+    sg.addColorStop(0.4, "#ff8a39");
+    sg.addColorStop(1, "#a52905");
     ctx.fillStyle = sg;
     ctx.beginPath();
     ctx.arc(sphereX, sphereY, 42, 0, Math.PI * 2);
@@ -373,7 +373,7 @@
     ctx.fill();
 
     // Crisp emerald architectural badge accent
-    ctx.fillStyle = "#10b981";
+    ctx.fillStyle = "#fff6dc";
     ctx.beginPath();
     ctx.roundRect(cx - width * 0.16, height * 0.23, 36, 36, 10);
     ctx.fill();
@@ -383,7 +383,7 @@
     ctx.font = "700 " + Math.round(width * 0.022) + "px 'JetBrains Mono', monospace";
     ctx.fillText("PLINTA / ARCHITECTURAL SPECIMEN 01", Math.round(width * 0.05), Math.round(height * 0.095));
 
-    ctx.fillStyle = "rgba(196, 224, 255, 0.68)";
+    ctx.fillStyle = "rgba(255, 236, 201, 0.68)";
     ctx.font = "500 " + Math.round(width * 0.015) + "px 'JetBrains Mono', monospace";
     ctx.fillText("1200 x 800  |  LOCAL CANVAS GEOMETRY  |  ZERO UPLOAD", Math.round(width * 0.05), Math.round(height * 0.93));
 
@@ -399,11 +399,11 @@
     ctx.fillRect(0, 0, 900, 640);
 
     // Bold sculptural 3-tier plinth on clean pure white for dramatic background removal
-    ctx.fillStyle = "#0a1220";
+    ctx.fillStyle = "#271e18";
     ctx.beginPath(); ctx.roundRect(210, 410, 480, 96, 18); ctx.fill();
-    ctx.fillStyle = "#1454e6";
+    ctx.fillStyle = "#f45708";
     ctx.beginPath(); ctx.roundRect(280, 290, 340, 96, 16); ctx.fill();
-    ctx.fillStyle = "#0ea5e9";
+    ctx.fillStyle = "#e54408";
     ctx.beginPath(); ctx.roundRect(350, 170, 200, 96, 14); ctx.fill();
     ctx.fillStyle = "#f59e0b";
     ctx.beginPath(); ctx.arc(450, 118, 34, 0, Math.PI * 2); ctx.fill();
@@ -909,11 +909,9 @@
     const opts = options || {};
     const drop = document.createElement("div");
     drop.className = "os-drop-inline";
-    drop.setAttribute("role", "button");
-    drop.tabIndex = 0;
     drop.innerHTML = `
       <input type="file" accept="image/*" hidden>
-      <div><strong>Drop an image here or click to upload</strong> (PNG, JPG, WebP, SVG)</div>
+      <button type="button" class="os-pick-image"><strong>Drop an image here or choose a file</strong> (PNG, JPG, WebP, SVG)</button>
       <div class="os-row" style="justify-content:center;margin-top:8px;">
         <button type="button" class="os-btn os-btn-sm os-btn-primary" data-sample-btn>${esc(opts.sampleLabel || "Load Sample Architectural Visual")}</button>
       </div>`;
@@ -929,11 +927,8 @@
     };
 
     drop.addEventListener("click", (e) => {
-      if (e.target.closest("[data-sample-btn]")) return;
+      if (e.target === input || e.target.closest("[data-sample-btn]")) return;
       input.click();
-    });
-    drop.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); }
     });
     input.addEventListener("change", () => { if (input.files && input.files[0]) handleFile(input.files[0]); });
     drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("is-dragover"); });
@@ -2650,7 +2645,7 @@
       <div class="tool-split">
         <div class="tool-panel">
           <div class="os-row">
-            <input type="color" id="cc-pick" value="${esc(startHex)}" style="width:62px;height:44px;border:0;background:transparent;cursor:pointer;">
+            <input type="color" id="cc-pick" aria-label="Pick color" value="${esc(startHex)}" style="width:62px;height:44px;border:0;background:transparent;cursor:pointer;">
             <input type="text" id="cc-hex" class="tool-input" value="${esc(startHex)}" style="max-width:130px;font-family:var(--font-mono);" aria-label="Hex Color">
             <button type="button" id="cc-rand" class="os-btn">Randomize</button>
             <button type="button" id="cc-eye" class="os-btn" ${window.EyeDropper ? "" : "disabled title='EyeDropper API requires Chromium desktop'"}>EyeDropper</button>

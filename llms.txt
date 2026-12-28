@@ -4,6 +4,7 @@
 
 ## Core Surfaces
 - [Plinta Home & 9 Interactive Visual Labs](index.html): Live 4-mode interactive workbench, 5 memorized craft numbers, 9 visual laboratories, 16-check Production Launch Gate, SEO/AIO/GEO Matrix, and 660-term searchable encyclopedia.
+- [Open AI Hub (782 Verified Public Resources)](ai-hub.html): Searchable, VRAM-filterable directory across 13 categories (Free Courses, Free APIs, Local LLMs, Agents, AI Coding, MCP Servers, Free GPUs, Image, Voice, Video, Mobile, Books, Open-Weight Models) with local bookmarks, Markdown export, and open JSON catalog ([data/ai-hub.json](data/ai-hub.json)).
 - [Plinta Local Tools OS (47 Browser-Local Studios)](tools.html): Zero-upload client-side suites across 7 categories: AI & Local LLM (`#ai-vram`, `#ai-tokens`, `#ai-mcp-schema`), Image, Design/CSS, Developer, Privacy/Web Crypto, Text/QR, and Business/Media with Cross-Tool Piping and Shareable URL-Hash Presets.
 - [Engineering Articles (EN + BG)](articles.html): Measured field notes compiled from Markdown ([RSS Feed](rss.xml)), including [Running Qwen 4 35B-A3B Locally on a 12 GB GPU](articles/01-qwen4-local-12gb-gpu.html) and [Why AI Coding Agents Lie About UI](articles/02-why-ai-agents-lie-about-ui.html).
 - [Design & Art History Museum + Sketching Studio](history.html): 13 chronological design and architecture movements with uncropped 16:9 plates, live 3D 1pt/2pt Perspective Engine, Chiaroscuro Light Physics canvas, and Composition Grid Lab.

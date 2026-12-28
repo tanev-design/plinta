@@ -1,0 +1,106 @@
+/* Compact disclosure, one illustration at a time. */
+main .ps-sketch {
+  --pencil:var(--ink);
+  --paper:var(--surface);
+  --wash:var(--accent-soft);
+  --pigment:var(--accent);
+  display:block; min-width:0; width:100%; max-width:680px;
+  margin:16px 0; text-align:left; color:var(--ink);
+  font:400 16px/1.5 var(--font-body);
+  overflow-wrap:anywhere; scroll-margin-top:calc(var(--pw-bar) + 10px);
+}
+.ps-sketch[open] {
+  background:var(--paper); border-radius:12px;
+  box-shadow:inset 0 0 0 1px var(--line); padding-bottom:12px;
+}
+main .ps-trigger {
+  display:flex; align-items:center; gap:10px; cursor:pointer; padding:7px 0;
+  min-height:44px; list-style:none; color:var(--pigment); line-height:1.35;
+  font-size:15px; font-weight:550; letter-spacing:-.02em;
+}
+.ps-trigger::-webkit-details-marker {display:none}
+.ps-trigger:focus-visible {outline:3px solid var(--pigment);outline-offset:3px;border-radius:4px}
+.ps-trigger:hover .ps-name {text-decoration:underline;text-underline-offset:3px}
+.ps-sketch[open] .ps-trigger {padding:12px 14px}
+.ps-trigger::after {content:"+";font:400 19px/1 var(--font-mono);margin-left:auto}
+.ps-sketch[open] .ps-trigger::after {content:"−"}
+.ps-hint {
+  display:inline-flex; align-items:center; gap:6px; flex:none; border-radius:5px;
+  background:var(--wash); color:var(--pigment); padding:7px 9px;
+  font:600 11px/1.2 var(--font-mono); text-transform:uppercase; letter-spacing:.04em;
+}
+.ps-hint::before {content:"";width:0;height:0;border-left:7px solid currentColor;border-block:5px solid transparent}
+.ps-sketch[open] .ps-hint::before {display:none}
+.ps-drawing {
+  padding:4px 0; margin:0 10px; border-radius:7px;
+  background:radial-gradient(var(--line) .8px,transparent 1px) center / 14px 14px,var(--ground);
+}
+.ps-drawing svg {display:block;width:100%;max-width:480px;margin:auto;height:auto}
+.ps-drawing path {fill:none;stroke:var(--pencil);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ps-drawing text {fill:var(--pencil);text-anchor:middle;font-family:var(--font-mono);font-weight:550}
+.ps-drawing .mark,.ps-drawing .bold {stroke:var(--pigment);stroke-width:3}
+.ps-drawing .bold {stroke-width:5}
+.ps-drawing .guide {stroke:var(--muted);stroke-dasharray:.02 .02;stroke-width:1.4}
+.ps-drawing .solid {fill:var(--signal);stroke:var(--pigment)}
+.ps-drawing .tone {fill:var(--wash);stroke:var(--pigment)}
+.ps-drawing .paper {fill:var(--paper)}
+.ps-drawing .deep {fill:var(--pencil)}
+@media(prefers-reduced-motion:no-preference) {
+  .ps-ink path:not(.guide) {stroke-dasharray:1;animation:draw-stroke 1.15s ease-out both}
+  .ps-ink path:nth-child(n+2) {animation-delay:.2s}
+  .ps-ink text,.ps-ink .guide {animation:draw-label .45s .35s ease-out both}
+}
+@keyframes draw-stroke {
+  from {stroke-dashoffset:1;fill-opacity:0}
+  65% {fill-opacity:0}
+  to {stroke-dashoffset:0;fill-opacity:1}
+}
+@keyframes draw-label {from {opacity:0}to {opacity:1}}
+main .ps-sketch .ps-caption {font:450 16px/1.5 var(--font-body);color:var(--ink);margin:14px 16px;min-height:3em;letter-spacing:0}
+.ps-bar {display:flex;align-items:center;gap:6px;padding:0 12px;flex-wrap:wrap}
+.ps-index {font:500 12px/1 var(--font-mono);color:var(--muted);margin-right:auto;white-space:nowrap}
+.ps-bar .ps-button {
+  background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);border-radius:24px;
+  min-width:40px;min-height:40px;font:550 16px/1 var(--font-body);padding:6px 10px;cursor:pointer
+}
+.ps-bar .ps-button:nth-child(3) {background:var(--pigment);color:var(--accent-ink);border-color:transparent;font-size:14px;min-width:76px}
+.ps-bar .ps-button:disabled {opacity:.42;cursor:default}
+.ps-bar .ps-button:enabled:hover {box-shadow:0 0 0 2px var(--pigment)}
+main :is(.lab-panel,.prompt-card,.os-workspace,.pw-block)>.ps-sketch {margin-top:0}
+main .prompt-card>.ps-sketch {margin-bottom:0}
+main .studio-card>.ps-sketch {max-width:760px}
+main .pw-block .ps-sketch {margin-bottom:12px}
+@media(max-width:540px) {
+  main .ps-trigger {gap:7px;font-size:14px}
+  .ps-hint {font-size:10px;padding:6px}
+  .ps-bar {padding:0 7px;gap:4px}
+  .ps-bar .ps-button {min-width:38px;min-height:44px;padding-inline:8px}
+  .ps-sketch .ps-drawing {margin-inline:5px}
+  main .ps-sketch .ps-caption {font-size:15px;margin:12px}
+}
+@media print {.ps-sketch:not([open]),.ps-bar {display:none!important}}
+.trace-frame {position:relative}
+.trace-frame .history-hero-art {width:100%;height:auto}
+.trace-drawing {
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(var(--line) 1px,transparent 1px) center / 18px 18px,var(--ground)
+}
+.trace-drawing svg {width:100%;height:100%;display:block}
+.trace-drawing path {fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.trace-drawing .guide {stroke:var(--muted);stroke-width:2;stroke-dasharray:.006 .006}
+.trace-drawing .tone {fill:var(--accent-soft);stroke:var(--accent)}
+.trace-drawing .paper {fill:var(--surface)}
+.trace-drawing .mark {stroke:var(--signal);stroke-width:6}
+.trace-bar {display:flex;align-items:center;gap:12px;padding:12px clamp(12px,3vw,36px) 0}
+.trace-slider {flex:1;min-width:0;height:44px;cursor:ew-resize;accent-color:var(--accent)}
+.trace-button {height:44px;font:550 15px var(--font-body);color:var(--accent);border:0;background:none;cursor:pointer}
+.trace-button:hover {text-decoration:underline}
+.history-hero-stage .trace-caption {margin:0 auto 18px;padding:0 16px;font-size:15px;line-height:1.55;text-align:center;color:var(--muted)}
+@media(min-width:950px) {
+  main .studio-card>.ps-sketch {max-width:none}
+  .studio-card .ps-sheet {display:grid;grid-template-columns:1.3fr 1fr;align-items:center;padding:0 10px 6px}
+  .studio-card .ps-drawing {grid-row:2/4}
+  .studio-card .ps-caption {grid-area:2/2}
+  .studio-card .ps-bar {grid-area:3/2}
+}
+.ps-study .ps-drawing svg {max-width:310px}

@@ -204,7 +204,7 @@
 
 @media (max-width: 900px) {
   body {
-    padding-bottom: 76px;
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
 
   .plinta-mobile-dock {
@@ -213,7 +213,7 @@
     right: 0;
     bottom: 0;
     z-index: 900;
-    height: 66px;
+    height: calc(66px + env(safe-area-inset-bottom, 0px));
     padding: 0 10px env(safe-area-inset-bottom, 0px);
     background: var(--surface);
     border-top: 1px solid var(--hair);
@@ -260,8 +260,8 @@
     height: 48px;
     border-radius: 16px;
     background: var(--ember);
-    color: #ffffff;
-    box-shadow: 0 10px 24px -6px rgba(29, 99, 255, 0.65);
+    color: var(--accent-ink);
+    box-shadow: 0 6px 18px -8px var(--accent);
     transform: translateY(-10px);
     margin: 0 auto;
   }
@@ -469,7 +469,7 @@
 }
 
 html[data-theme="dark"] .os-tool-badge {
-  color: #93b8ff;
+  color: var(--accent);
 }
 
 .os-tool-open-btn {
@@ -674,7 +674,7 @@ html[data-theme="dark"] .os-tool-badge {
   bottom: 16px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(6, 11, 20, 0.80);
+  background: rgba(30, 26, 22, 0.88);
   backdrop-filter: blur(8px);
   color: #f3f7fd;
   font-family: var(--font-mono);

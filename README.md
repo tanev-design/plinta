@@ -1,11 +1,11 @@
 ﻿<p align="center">
-  <img src="assets/plinta/hero-plinth.jpg" alt="Plinta — Sculptural mineral plinth with cobalt light prism" width="100%" />
+  <img src="assets/plinta/amber-plinth.jpg" alt="Plinta — Amber glass cube on travertine in an orange gallery" width="100%" />
 </p>
 
 <h1 align="center">Plinta</h1>
 
 <p align="center">
-  <strong>The universal local-first browser OS (47 tools incl. Local AI/LLM), bilingual engineering articles, Design &amp; Art History Museum, 660-term craft &amp; dev encyclopedia, animated engineering school, and progressive-disclosure AI Agent Skill paired with <code>plinta-mcp</code>.</strong>
+  <strong>Learn web design and development visually. Follow a sketch one step at a time, try an interactive lab, then use one of 47 tools in your browser.</strong>
 </p>
 
 <p align="center">
@@ -21,9 +21,9 @@
 
 ## Why Plinta Exists
 
-Designers, artists, architects, and developers bounce across **50 paywalled utility sites**, **15 fragmented AI coding skills**, and bloated mega-prompts that hallucinate *"looks great"* on broken layouts.
+Start with [the interactive guide](godmode.html) to see how a browser loads a page. In the [design museum](history.html), move the horizon and watch the building change. Try [the visual labs](index.html#labs) to experiment with type, color and layout.
 
-**Plinta** (*from the architectural plinth, the solid bedrock every structure stands on*) unifies **all of it** into one free, MIT-licensed, offline-installable workspace that runs **100% locally in your browser** (zero uploads, zero accounts, zero tracking), paired with an auto-routing Agent Skill (`SKILL.md`, 13 focused playbooks) and the deterministic **`plinta-mcp`** Ground-Truth Workbench (`Route -> Build -> Verify`).
+The workspace also includes a 660-term glossary, bilingual engineering articles, a learning roadmap, the Plinta AI skill and [plinta-mcp](#ground-truth-verification-via-plinta-mcp).
 
 ---
 

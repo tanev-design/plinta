@@ -65,7 +65,7 @@
           ch.classList.toggle("is-highlighted", lvl !== "all" && match);
           if (match && !firstMatch && lvl !== "all") firstMatch = ch;
         });
-        if (firstMatch) firstMatch.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (firstMatch) firstMatch.scrollIntoView({ block: "center" });
       });
     });
 
@@ -182,7 +182,7 @@
         }
         const fill = h.ok ? (i === history.length - 1 ? "var(--ember)" : "var(--signal-ok)") : "var(--signal-bad)";
         nodes += `<circle cx="${x}" cy="${y}" r="14" fill="${fill}"/>`;
-        nodes += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffffff">${h.id}</text>`;
+        nodes += `<text x="${x}" y="${y + 4}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="var(--accent-ink)">${h.id}</text>`;
         nodes += `<text x="${x}" y="${y + 34}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="var(--muted)">${h.label}</text>`;
       });
       svg.innerHTML = lines + nodes;
