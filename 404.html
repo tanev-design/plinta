@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="en" data-lang="en">
 <head>
-  <base href="/">
   <meta charset="UTF-8">
-  <script>if (location.pathname.startsWith("/plinta/")) document.querySelector("base").href = "/plinta/";</script>
+  <base>
+  <script>document.querySelector("base").href = location.pathname.startsWith("/plinta/") ? "/plinta/" : "/";</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="color-scheme" content="light dark">
   <script>
