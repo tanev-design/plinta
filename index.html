@@ -129,13 +129,26 @@
     <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" data-page="home">
     <!-- ==================== CALM SWISS ARCHITECTURAL HERO ==================== -->
     <section class="hero-atmosphere">
-      <div class="container hero-inner">
+      <div class="container hero-inner pw-stage">
+        <div class="pw-panel">
+          <div class="pw-copy">
+            <h1 class="hero-title" data-i18n="heroTitle">Design, tools &amp; code. <span>Minus the noise.</span></h1>
+            <p class="landing-intro">Learn web design through interactive lessons and build with 47 tools that run in your browser.</p>
+            <div class="landing-actions">
+              <a class="pw-link" href="godmode.html">Start the guide ↗</a>
+              <a class="pw-link" href="tools.html">Explore tools ↗</a>
+            </div>
+          </div>
+          <figure class="pw-art" aria-hidden="true">
+            <canvas width="640" height="640" style="background-image:url(assets/plinta/forms/0.webp)"></canvas>
+            <figcaption></figcaption>
+          </figure>
+        </div>
         <span class="hero-kicker">PLINTA &middot; LOCAL BROWSER OS &middot; DESIGN HISTORY &middot; AI SKILL</span>
 
-        <h1 class="hero-title" data-i18n="heroTitle">Design, tools &amp; code. Minus the noise.</h1>
         <p class="hero-lead" data-i18n="heroLead">47 browser-local tools (incl. Local AI/LLM), bilingual engineering articles, 13 eras of design history, 660 terms with 3-second analogies, 9 visual labs, and one auto-routing AI skill.</p>
 
         <div class="hero-actions">
@@ -446,6 +459,40 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
       </div>
     </section>
 
+    <!-- ==================== 4-PILLAR SWISS ARCHITECTURAL INDEX ==================== -->
+    <section class="section-block pw-launch" aria-label="Plinta Core Workspaces">
+      <div class="container">
+        <div class="directory-tabs">
+          <a class="directory-tab" href="ai-hub.html">Explore</a>
+          <a class="directory-tab" href="godmode.html">Learn</a>
+          <a class="directory-tab" href="tools.html">Build</a>
+          <a class="directory-tab" href="#encyclopedia">Reference</a>
+        </div>
+        <div class="cells-grid cells-2">
+          <a href="tools.html" class="cell-card">
+            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">01 / BROWSER OS</span>
+            <h2 class="ledger-title" data-i18n="navTools">Tools (47)</h2>
+            <p class="ledger-desc">AI/LLM VRAM, Token &amp; MCP Schema tools plus Image, CSS, JSON, Regex, JWT, Web Crypto, QR, Audio &amp; Invoice studios. 100% local.</p>
+          </a>
+          <a href="history.html" class="cell-card">
+            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">02 / MUSEUM &amp; SKETCHING</span>
+            <h2 class="ledger-title" data-i18n="navHistory">History &amp; Art</h2>
+            <p class="ledger-desc">13 movements from Antiquity to Spatial UI, true 3D Perspective &amp; Chiaroscuro canvases, Vitruvius &amp; Dieter Rams.</p>
+          </a>
+          <a href="godmode.html" class="cell-card">
+            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">03 / INTERACTIVE GUIDE</span>
+            <h2 class="ledger-title" data-i18n="navGodMode">God-Mode</h2>
+            <p class="ledger-desc">10 animated full-stack lessons plus the live 12-playbook Plinta AI skill router.</p>
+          </a>
+          <a href="prompts.html" class="cell-card">
+            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">04 / PRODUCTION SPECS</span>
+            <h2 class="ledger-title" data-i18n="navAiPrompts">AI Prompts</h2>
+            <p class="ledger-desc">30 customizable step-by-step prompts for Next.js, GSAP, Three.js, Auth, SEO/GEO &amp; Security.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== 5 NUMBERS EVERY DESIGNER MEMORIZES ==================== -->
     <section class="section-block" style="padding-top:32px;padding-bottom:24px;" aria-label="5 Numbers Every Designer Memorizes">
       <div class="container">
@@ -475,34 +522,6 @@ cap       : 3 / 13 loaded (zero context rot)</pre>
             <span class="cheat-label" data-i18n="cheat5Label">Production Speed Bar</span>
             <p class="cheat-rule" data-i18n="cheat5Rule">Hero loads fast (LCP), zero shift (CLS 0), instant click (INP &lt;= 200ms).</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4-PILLAR SWISS ARCHITECTURAL INDEX ==================== -->
-    <section class="section-block" style="padding-top:12px;padding-bottom:32px;" aria-label="Plinta Core Workspaces">
-      <div class="container">
-        <div class="cells-grid cells-2">
-          <a href="tools.html" class="cell-card">
-            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">01 / BROWSER OS</span>
-            <h2 class="ledger-title" data-i18n="navTools">Tools (47)</h2>
-            <p class="ledger-desc">AI/LLM VRAM, Token &amp; MCP Schema tools plus Image, CSS, JSON, Regex, JWT, Web Crypto, QR, Audio &amp; Invoice studios. 100% local.</p>
-          </a>
-          <a href="history.html" class="cell-card">
-            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">02 / MUSEUM &amp; SKETCHING</span>
-            <h2 class="ledger-title" data-i18n="navHistory">History &amp; Art</h2>
-            <p class="ledger-desc">13 movements from Antiquity to Spatial UI, true 3D Perspective &amp; Chiaroscuro canvases, Vitruvius &amp; Dieter Rams.</p>
-          </a>
-          <a href="godmode.html" class="cell-card">
-            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">03 / INTERACTIVE GUIDE</span>
-            <h2 class="ledger-title" data-i18n="navGodMode">God-Mode</h2>
-            <p class="ledger-desc">10 animated full-stack lessons plus the live 12-playbook Plinta AI skill router.</p>
-          </a>
-          <a href="prompts.html" class="cell-card">
-            <span class="mono" style="font-size:11px;color:var(--accent);font-weight:600;">04 / PRODUCTION SPECS</span>
-            <h2 class="ledger-title" data-i18n="navAiPrompts">AI Prompts</h2>
-            <p class="ledger-desc">30 customizable step-by-step prompts for Next.js, GSAP, Three.js, Auth, SEO/GEO &amp; Security.</p>
-          </a>
         </div>
       </div>
     </section>

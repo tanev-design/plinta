@@ -195,7 +195,7 @@
   }
 
   // Keep the latest pointer position per canvas. Never queue obsolete drag frames.
-  const source=document.currentScript.src;
+  const source=document.currentScript?.src || new URL("js/sculpture.js", document.baseURI).href;
   const pending=new Map();
   let worker, active;
   function dispatchFrame() {

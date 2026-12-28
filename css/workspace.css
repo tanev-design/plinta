@@ -288,7 +288,7 @@ main .os-main .os-tools-grid {grid-template-columns:repeat(auto-fill,minmax(min(
 }
 @media(max-width:1120px) {
   :root {--pw-bar:66px}
-  .site-header .nav-links {top:100%;border-radius:0 0 18px 18px;padding:12px var(--pad-x);max-height:calc(100dvh - 135px);overflow:auto}
+  .site-header .nav-links {top:100%;border-radius:0 0 18px 18px;padding:12px var(--pad-x)}
   .nav-links .nav-link {display:flex;font-size:16px}
 }
 @media(max-width:980px) {
@@ -530,13 +530,18 @@ html[data-theme] main[data-page=home] .pw-copy h1 {
 html[data-theme=dark] .landing-actions .pw-link:first-child {background:var(--signal);border-color:var(--signal);color:#201915}
 [data-page=home] .pw-panel .pw-art {margin:0;align-self:center;color:inherit}
 [data-page=home] .pw-panel .pw-art canvas {width:min(100%,484px)}
-[data-page=home] .pw-art figcaption {margin:0}
+[data-page=home] .pw-art figcaption {margin:0;min-height:40px}
+/* The workbench moves below the directory when the workspace starts. */
+@media (scripting:enabled) {
+  [data-page=home] .hero-inner > :is(.hero-kicker,.hero-lead,.hero-actions,.plinta-wb-wrap) {display:none}
+}
 [data-page=home] .pw-art button {background:none;color:inherit;border:1px solid #fff8;width:40px;height:40px}
 [data-page=home] .pw-art button:hover {background:#fff2}
 [data-page=home] .hero-atmosphere :focus-visible,body:has([data-page=home]) .site-header:not(.is-scrolled) :focus-visible {outline-color:var(--cover-text)}
 /* Directory */
 main .pw-launch {padding:0!important;border-bottom:1px solid var(--line);background:var(--ground)}
 .directory-tabs {display:flex;gap:clamp(18px,3vw,48px);border-bottom:1px solid var(--line)}
+.directory-tabs a {text-decoration:none}
 .directory-tab {background:none;color:var(--muted);font:500 17px/1.2 var(--font-body);letter-spacing:-.025em;padding:22px 0;border:none;position:relative}
 .directory-tab:is(:hover,[aria-selected=true]) {color:var(--accent)}
 .directory-tab[aria-selected=true]::after {content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--signal)}
@@ -550,7 +555,8 @@ main .pw-launch {padding:0!important;border-bottom:1px solid var(--line);backgro
 .pw-launch a.cell-card + a {border-left:1px solid var(--line)}
 .pw-launch a.cell-card:hover {background:var(--surface-alt);transform:none}
 .pw-launch a.cell-card:focus-visible {outline-offset:-3px}
-.directory-symbol {display:block;width:36px;height:36px;color:var(--signal);margin-bottom:38px}
+.pw-launch .cell-card:not(:has(.directory-symbol))::before {content:""}
+.directory-symbol,.pw-launch .cell-card:not(:has(.directory-symbol))::before {display:block;width:36px;height:36px;color:var(--signal);margin-bottom:38px}
 .directory-symbol svg {width:100%;height:100%}
 .directory-arrow {position:absolute;right:9%;top:24px;font:400 27px/1 var(--font-body);transition:transform .18s}
 .cell-card:hover .directory-arrow {transform:translate(3px,-3px)}
@@ -569,7 +575,7 @@ main .landing-studio {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,
   main .landing-studio {grid-template-columns:1fr;gap:22px}
   .landing-actions {gap:8px;margin-top:24px}
   .landing-actions .pw-link {font-size:15px;padding-inline:16px}
-  .directory-symbol {margin-bottom:21px}
+  .directory-symbol,.pw-launch .cell-card:not(:has(.directory-symbol))::before {margin-bottom:21px}
 }
 @media(max-width:720px){
   [data-page=home] .pw-panel {grid-template-columns:minmax(0,1fr);gap:10px}
@@ -582,7 +588,7 @@ main .landing-studio {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,
   .directory-tabs {justify-content:space-between;gap:0}
   .directory-tab {font-size:clamp(13px,3.6vw,16px);padding-block:18px}
   .pw-launch a.cell-card {padding:19px 13px}
-  .directory-symbol {width:27px;height:27px;margin-bottom:24px}
+  .directory-symbol,.pw-launch .cell-card:not(:has(.directory-symbol))::before {width:27px;height:27px;margin-bottom:24px}
   .directory-arrow {font-size:21px;top:18px}
   .pw-launch .ledger-title {font-size:clamp(19px,5.1vw,25px);margin-bottom:0}
   .pw-launch .ledger-desc {display:none}
@@ -601,10 +607,6 @@ main .landing-studio {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,
 .landing-faq details {border-top:1px solid var(--line);padding-block:4px}
 .landing-faq summary {cursor:pointer;font-size:clamp(16px,1.3vw,20px);padding:16px 0}
 .landing-faq .pw-link {font-size:16px;line-height:1.55;padding:0 0 18px}
-@media(max-width:390px) {
-  html[lang=bg] .plinta-mobile-dock {padding-inline:3px;grid-template-columns:1fr 1.4fr 1fr 1fr 1fr}
-  html[lang=bg] .dock-item {font-size:10px}
-}
 @media(prefers-reduced-motion:reduce) {
   .directory-arrow,.pw-launch a.cell-card {transition:none}
 }

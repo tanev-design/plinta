@@ -125,8 +125,8 @@
       <div class="cmdk-dialog">
         <div class="cmdk-input-row">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="plinta-cmdk-input" class="cmdk-input" type="search" placeholder="Search 47 local tools, articles, 13 design eras, 660 terms, or commands..." autocomplete="off">
-          <span class="cmdk-kbd">ESC</span>
+          <input id="plinta-cmdk-input" class="cmdk-input" type="search" autocomplete="off">
+          <button type="button" class="cmdk-close">×</button>
         </div>
         <div id="plinta-cmdk-list" class="cmdk-list"></div>
         <div class="cmdk-foot">
@@ -139,6 +139,14 @@
     const input = document.getElementById("plinta-cmdk-input");
     const listEl = document.getElementById("plinta-cmdk-list");
     const countEl = document.getElementById("plinta-cmdk-count");
+    const closeButton = backdrop.querySelector(".cmdk-close");
+    closeButton.addEventListener("click", close);
+    const viewport = window.visualViewport;
+    function fitViewport() {
+      if (!viewport) return;
+      backdrop.style.setProperty("--keyboard-top", viewport.offsetTop + "px");
+      backdrop.style.setProperty("--keyboard-height", viewport.height + "px");
+    }
 
     let index = [];
     let matches = [];
@@ -147,8 +155,15 @@
 
     function open() {
       returnTarget = document.activeElement;
+      const bg = document.documentElement.lang === "bg";
+      input.placeholder = bg ? "Търси в Plinta" : "Search Plinta";
+      input.setAttribute("aria-label", input.placeholder);
+      closeButton.setAttribute("aria-label", bg ? "Затвори" : "Close search");
       index = buildSearchIndex();
       backdrop.classList.add("is-open");
+      fitViewport();
+      viewport?.addEventListener("resize", fitViewport);
+      viewport?.addEventListener("scroll", fitViewport);
       input.value = "";
       activeIdx = 0;
       render("");
@@ -159,11 +174,13 @@
           render(input.value);
         });
       }
-      requestAnimationFrame(() => input.focus());
+      input.focus({ preventScroll: true });
     }
 
     function close() {
       backdrop.classList.remove("is-open");
+      viewport?.removeEventListener("resize", fitViewport);
+      viewport?.removeEventListener("scroll", fitViewport);
       returnTarget?.focus({ preventScroll: true });
     }
 
@@ -174,13 +191,16 @@
     function activate(item) {
       if (!item) return;
       close();
-      if (item.query && window.location.pathname.endsWith("index.html") || (item.query && window.location.pathname === "/")) {
+      if (item.query && document.getElementById("terms-ledger")) {
         const gs = document.getElementById("glossary-search");
         if (gs) {
           gs.value = item.query;
           gs.dispatchEvent(new Event("input", { bubbles: true }));
           const sec = document.getElementById("encyclopedia");
-          if (sec) sec.scrollIntoView();
+          if (sec) {
+            if (location.hash !== "#encyclopedia") location.hash = "encyclopedia";
+            else sec.scrollIntoView();
+          }
           return;
         }
       }
@@ -233,12 +253,12 @@
       if (!backdrop.classList.contains("is-open")) return;
       if (e.key === "Escape") { close(); return; }
       if (e.key === "Tab") {
-        const last = listEl.lastElementChild?.matches("button") ? listEl.lastElementChild : input;
+        const last = listEl.lastElementChild?.matches("button") ? listEl.lastElementChild : closeButton;
         if (e.shiftKey && document.activeElement === input) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); input.focus(); }
         return;
       }
-      if (e.target.closest("[data-cmdk-idx]") && e.key === "Enter") return;
+      if (e.target.closest("button") && e.key === "Enter") return;
       if (e.key === "ArrowDown") {
         e.preventDefault();
         activeIdx = (activeIdx + 1) % Math.max(1, matches.length);
@@ -286,8 +306,7 @@
       const isHub = p.endsWith("ai-hub.html");
       const isTools = p.endsWith("tools.html");
       const isArticles = p.endsWith("articles.html") || p.includes("/articles/");
-      const isHistory = p.endsWith("history.html");
-      const isHome = !isHub && !isTools && !isArticles && !isHistory && !p.endsWith("godmode.html") && !p.endsWith("prompts.html") && !p.endsWith("roadmap.html");
+      const isHome = !!document.getElementById("labs");
 
       const dock = document.createElement("nav");
       dock.id = "plinta-mobile-dock";

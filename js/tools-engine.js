@@ -1144,8 +1144,7 @@
     renderSidebarSublists();
 
     // Close mobile sidebar drawer if open
-    const shell = document.getElementById("os-shell");
-    if (shell) shell.classList.remove("is-mobile-drawer");
+    closeMobileDrawer();
 
     const ctx = {
       mount,
@@ -7754,6 +7753,15 @@ export async function deriveKey(passphrase: string, salt: Uint8Array) {
   /* ========================================================================
      7. BOOTSTRAPPER: EVENTS, DROP-ANYTHING, CTRL+V PASTE & URL-HASH ROUTING
      ======================================================================== */
+  function closeMobileDrawer(restoreFocus = false) {
+    const shell = document.getElementById("os-shell");
+    if (!shell?.classList.contains("is-mobile-drawer")) return;
+    shell.classList.remove("is-mobile-drawer");
+    const toggle = document.getElementById("os-sidebar-toggle");
+    toggle.setAttribute("aria-expanded", "false");
+    if (restoreFocus) toggle.focus({ preventScroll: true });
+  }
+
   function bindShellEvents() {
     const shell = document.getElementById("os-shell");
     const sideToggle = document.getElementById("os-sidebar-toggle");
@@ -7768,10 +7776,31 @@ export async function deriveKey(passphrase: string, salt: Uint8Array) {
     const dropInput = document.getElementById("os-universal-file");
 
     if (sideToggle && shell) {
+      const mobile = matchMedia("(max-width: 1024px)");
+      const closeButton = document.getElementById("os-sidebar-close");
+      const syncSidebar = () => {
+        closeMobileDrawer();
+        sideToggle.setAttribute("aria-expanded", String(!mobile.matches && !shell.classList.contains("is-collapsed")));
+      };
+      syncSidebar();
+      mobile.addEventListener("change", syncSidebar);
+      closeButton.addEventListener("click", () => closeMobileDrawer(true));
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest("#os-sidebar, #os-sidebar-toggle") || event.target.closest("[data-side-view], [data-side-cat=all]")) {
+          closeMobileDrawer();
+        }
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !document.querySelector(".cmdk-backdrop.is-open")) closeMobileDrawer(true);
+      });
       sideToggle.addEventListener("click", () => {
-        if (window.innerWidth <= 1024) {
+        if (mobile.matches) {
           const open = shell.classList.toggle("is-mobile-drawer");
           sideToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          if (open) {
+            document.getElementById("os-sidebar").scrollTop = 0;
+            closeButton.focus({ preventScroll: true });
+          }
         } else {
           const collapsed = shell.classList.toggle("is-collapsed");
           sideToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");

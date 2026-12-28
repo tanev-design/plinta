@@ -33,8 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if(page==="error") $(".skip-link").href=location.pathname+location.search+"#main-content";
   const stage=$(".hero-inner, .os-home-head, .art-index-head, .error-stage .container-narrow");
   const title=$("h1",stage);
-  const copy=el("div","pw-copy");
-  const panel=el("div","pw-panel");
+  const copy=$(".pw-copy",stage) || el("div","pw-copy");
+  const panel=$(".pw-panel",stage) || el("div","pw-panel");
   const controls=el("div","pw-controls");
   const sectionName=el("div","pw-label");
   const surface=el("div","pw-surface");
@@ -66,12 +66,15 @@ document.addEventListener("DOMContentLoaded", () => {
   controls.append(form,starters);
   surface.append(controls,output);
   const initial={home:0,tools:1,history:2,guide:3,prompts:4,articles:3,reader:location.pathname.includes("01-")?2:1,roadmap:1,error:4}[page];
-  const art=el("figure","pw-art");
-  art.innerHTML=`<div class="pw-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <canvas width="640" height="640" tabindex="0" role="img"></canvas>
-    <figcaption><span class="pw-drag">${icon(icons.drag)}<span></span></span>
-    <button type="button">${icon(icons.prev)}</button><span class="pw-number"></span><button type="button">${icon(icons.next)}</button></figcaption>`;
+  const art=$(".pw-art",stage) || el("figure","pw-art");
+  art.removeAttribute("aria-hidden");
+  if (!home) art.innerHTML='<canvas width="640" height="640"></canvas><figcaption></figcaption>';
+  art.insertAdjacentHTML("afterbegin",'<div class="pw-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div>');
+  $("figcaption",art).innerHTML=`<span class="pw-drag">${icon(icons.drag)}<span></span></span>
+    <button type="button">${icon(icons.prev)}</button><span class="pw-number"></span><button type="button">${icon(icons.next)}</button>`;
   const canvas=$("canvas",art);
+  canvas.tabIndex=0;
+  canvas.setAttribute("role","img");
   canvas.style.backgroundImage="url("+base+"assets/plinta/forms/"+initial+".webp)";
   const inset=home?el("canvas","shape-inset"):null;
   const sculpture=window.PlintaSculpture.mount(canvas,initial,i=>{
@@ -85,16 +88,16 @@ document.addEventListener("DOMContentLoaded", () => {
   stage.classList.add("pw-stage");
   const lead=$(".hero-lead,.art-lead,.os-home-sub,[data-i18n=errDesc]",stage);
   const kicker=$(".art-kicker-row,.hero-pill,.error-code",stage);
-  if(kicker) copy.append(kicker);
-  else copy.append(sectionName);
   const extras=$(".hero-actions",stage);
-  copy.append(title,lead);
-  if($(".art-meta-row",stage)) copy.insertBefore($(".art-meta-row",stage), title);
-  if($(".art-tag-row",stage)) copy.append($(".art-tag-row",stage));
-  panel.append(copy,art);
-  stage.prepend(panel);
-  copy.append(surface);
-  if(extras && !home) copy.append(extras);
+  if(!home) {
+    copy.append(kicker || sectionName,title,lead);
+    if($(".art-meta-row",stage)) copy.insertBefore($(".art-meta-row",stage), title);
+    if($(".art-tag-row",stage)) copy.append($(".art-tag-row",stage));
+    panel.append(copy,art);
+    stage.prepend(panel);
+    copy.append(surface);
+    if(extras) copy.append(extras);
+  }
   if(tools) {
     panel.classList.add("pw-stage");
     stage.remove();
@@ -120,13 +123,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const navLabels=[];
   function prepareHome() {
     const entry=$('[aria-label="Plinta Core Workspaces"]');
-    entry.classList.add("pw-launch");
-    const intro=el("p","landing-intro");
-    const actions=el("div","landing-actions");
-    const guide=link("","godmode.html");
-    const browse=link("","tools.html");
-    actions.append(guide,browse);
-    copy.replaceChildren(title,intro,actions);
+    const intro=$(".landing-intro",copy);
+    const [guide,browse]=all(".landing-actions a",copy);
 
     const studio=el("section","landing-studio container");
     studio.id="create";
@@ -153,9 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
       "30 промпта с инструкции стъпка по стъпка за Next.js, GSAP, Three.js, SEO и сигурност."
     ];
     navLabels.push(()=>summaries.forEach((p,i)=>p.textContent=t(original[i],translated[i])));
-    const tabs=el("div","directory-tabs");
+    const tabs=$(".directory-tabs",directory);
+    tabs.replaceChildren();
     tabs.setAttribute("role","tablist");
-    directory.prepend(tabs);
     const groups=[
       ["Explore","Начало",[]],
       ["Learn","Учи",[

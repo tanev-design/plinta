@@ -76,7 +76,7 @@
   /* Layout Rhythm */
   --max-width: 1120px;
   --max-narrow: 920px;
-  --pad-x: clamp(16px, 4vw, 36px);
+  --pad-x: max(clamp(16px, 4vw, 36px), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --header-h: 76px;
 
   /* Concentric Radii System (R_inner = R_outer - padding) */

@@ -2,8 +2,12 @@
 <html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8">
-  <base>
-  <script>document.querySelector("base").href = location.pathname.startsWith("/plinta/") ? "/plinta/" : "/";</script>
+  <base href="/">
+  <script>
+    if (location.hostname.endsWith(".github.io") && location.pathname.startsWith("/plinta/")) {
+      document.querySelector("base").href = "/plinta/";
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual">
   <meta name="color-scheme" content="light dark">
   <script>
@@ -30,17 +34,18 @@
   </script>
   <title>404 Page Outside the Grid | Plinta</title>
   <meta name="description" content="This route does not exist. Return to Plinta local browser tools, Design History Museum, animated God-Mode tutorial, and 660-term glossary.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-
-  <link rel="preload" href="fonts/golos-text-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/plinta-os.css">
-  <link rel="stylesheet" href="css/workspace.css">
-  <link rel="stylesheet" href="css/sketches.css">
+  <!-- Keep the preload scanner from guessing URLs before the host base is set. -->
+  <template id="recovery-assets">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" blocking="render" href="css/fonts.css">
+    <link rel="stylesheet" blocking="render" href="css/tokens.css">
+    <link rel="stylesheet" blocking="render" href="css/styles.css">
+    <link rel="stylesheet" blocking="render" href="css/plinta-os.css">
+    <link rel="stylesheet" blocking="render" href="css/workspace.css">
+    <link rel="stylesheet" blocking="render" href="css/sketches.css">
+  </template>
+  <script>document.head.append(document.getElementById("recovery-assets").content);</script>
 </head>
 <body id="top">
   <a href="#main-content" class="skip-link">Skip to content</a>
@@ -109,12 +114,14 @@
     </div>
   </footer>
 
-  <script src="js/flags-and-icons.js" defer></script>
-  <script src="js/i18n-ui.js" defer></script>
-  <script src="js/app.js" defer></script>
-  <script src="js/plinta-shell.js" defer></script>
-  <script src="js/sculpture.js" defer></script>
-  <script src="js/workspace.js" defer></script>
-  <script src="js/sketches.js" defer></script>
+  <script type="module">
+    import "./js/flags-and-icons.js";
+    import "./js/i18n-ui.js";
+    import "./js/app.js";
+    import "./js/plinta-shell.js";
+    import "./js/sculpture.js";
+    import "./js/workspace.js";
+    import "./js/sketches.js";
+  </script>
 </body>
 </html>

@@ -878,11 +878,12 @@
       btn.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
+    document.addEventListener("click", (event) => {
+      if (nav.classList.contains("is-open") && !btn.contains(event.target) &&
+          (!nav.contains(event.target) || event.target.closest("a"))) {
         nav.classList.remove("is-open");
         btn.setAttribute("aria-expanded", "false");
-      });
+      }
     });
 
     document.addEventListener("keydown", (e) => {

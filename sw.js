@@ -1,5 +1,5 @@
 /* Cache fonts first, prefer fresh app code, resolve assets within the worker scope. */
-const CACHE_NAME = "plinta-os-v8";
+const CACHE_NAME = "plinta-os-v9";
 const CORE_ASSETS = [
   "/",
   "/index.html",

@@ -1,4 +1,6 @@
 # QA checklist
+Run `python scripts/qa-mobile.py` with the local server on port 4499. Both this and `scripts/qa-workspace.py` accept a deployed base URL as the first argument. Test the production domain and the GitHub Pages project path separately. Only the intentionally missing documents should return HTTP 404. Verify touch controls, portrait and landscape layouts, the search dialog with a short viewport, the tools drawer, and install manifest paths.
+
 Check all ten routes in desktop and mobile layouts, both themes, BG/EN, long labels, keyboard navigation, reduced motion, deep links, no-model fallback, control updates, model stream validation, tool workspaces, article regeneration, asset requests and console errors. Document test scope and deployment limits below.
 
 ## Local checks on 2026-12-25
